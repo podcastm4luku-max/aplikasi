@@ -3,15 +3,20 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Retribution extends Model
 {
-   protected $table = 'retributions';
-    
-    protected $guarded = ['id'];
+       use HasFactory;
+    protected $table = 'retributions';
+   protected $fillable = [
+    'invoice_code', 'payer_name', 'payer_id_number', 
+    'payer_address', 'total_amount', 'payment_method', 'status'
+];
 
-    public function items()
+    public function retribution(): BelongsTo
     {
-        return $this->hasMany(RetributionItem::class, 'retribution_id');
+        return $this->belongsTo(Retribution::class, 'retribution_id');
     }
 }

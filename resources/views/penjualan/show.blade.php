@@ -140,6 +140,7 @@
                     </button>
                     <div class="absolute top-full right-0 mt-2 w-64 bg-white rounded-2xl shadow-xl border border-slate-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2 z-50">
                         <div class="p-2 space-y-1">
+                            <a href="{{ url('/retribusi') }}" class="block px-4 py-3 rounded-xl text-xs font-bold text-slate-500 hover:text-blue-600 hover:bg-slate-50 transition"><i class="fa-solid fa-anchor w-6"></i> Tarif retribusi</a>
                             <a href="{{ url('/transaksi') }}" class="block px-4 py-3 rounded-xl text-xs font-bold text-slate-500 hover:text-blue-600 hover:bg-slate-50 transition"><i class="fa-solid fa-anchor w-6"></i> Tarif Parkir Khusus</a>
                             <a href="{{ url('/tarif') }}" class="block px-4 py-3 rounded-xl text-xs font-bold text-slate-500 hover:text-blue-600 hover:bg-slate-50 transition"><i class="fa-solid fa-gavel w-6"></i> Hasil Produksi</a>
                             <a href="{{ url('/penjualan') }}" class="block px-4 py-3 rounded-xl text-xs font-bold text-slate-500 hover:text-blue-600 hover:bg-slate-50 transition"><i class="fa-solid fa-file-contract w-6"></i> Penggunaan Peralatan</a>

@@ -37,7 +37,7 @@
     </script>
 
     <style>
-        body { scroll-behavior: smooth; overflow-x: hidden; } /* Mencegah scroll horizontal body */
+        body { scroll-behavior: smooth; overflow-x: hidden; }
         .fade-in { animation: fadeIn 0.6s ease-in-out; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -55,22 +55,16 @@
         .live-dot { height: 10px; width: 10px; background-color: #22c55e; border-radius: 50%; display: inline-block; animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite; }
         @keyframes pulse-ring { 0% { transform: scale(0.33); opacity: 1; } 80%, 100% { transform: scale(2); opacity: 0; } }
         .page-loader { position: fixed; inset: 0; background: white; z-index: 99999; display: flex; justify-content: center; align-items: center; transition: opacity 0.5s ease; }
-        .scanline-container { overflow: hidden; position: relative; }
-        .scanline-bar { position: absolute; width: 100%; height: 2px; background: rgba(0, 255, 157, 0.5); box-shadow: 0 0 4px rgba(0, 255, 157, 0.8); animation: scanline 3s linear infinite; }
         .blinking-cursor::after { content: '_'; animation: blink 1s step-end infinite; }
         @keyframes blink { 50% { opacity: 0; } }
-        .shield-animate { animation: shieldPulse 2s infinite; }
-        @keyframes shieldPulse { 0% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.1); opacity: 0.8; } 100% { transform: scale(1); opacity: 1; } }
         .sop-active { animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both; transform: translate3d(0, 0, 0); backface-visibility: hidden; perspective: 1000px; }
         @keyframes shake { 10%, 90% { transform: translate3d(-1px, 0, 0); } 20%, 80% { transform: translate3d(2px, 0, 0); } 30%, 50%, 70% { transform: translate3d(-4px, 0, 0); } 40%, 60% { transform: translate3d(4px, 0, 0); } }
-        
-        /* Tambahan Transisi Mobile Menu */
         #mobile-menu { transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out; }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
 
-    <div id="pageLoader" class="page-loader pointer-events-none opacity-0">
+    <div id="pageLoader" class="page-loader opacity-100">
         <div class="flex flex-col items-center">
             <span class="text-sm font-bold text-maluku-deep uppercase tracking-widest animate-pulse">Memuat Sistem...</span>
         </div>
@@ -80,19 +74,18 @@
 
     <nav class="sticky top-0 z-50 bg-maluku-deep/95 backdrop-blur-md text-white shadow-lg border-b border-white/10 transition-all duration-300">
         <div class="container mx-auto px-4 py-3 flex justify-between items-center relative">
-            
             <div class="flex items-center gap-3 md:gap-4 cursor-pointer group" onclick="showPage('landing')">
                 <div class="relative">
                     <img src="{{ asset('storage/logo.png') }}" alt="Logo Maluku" class="h-10 md:h-12 w-auto drop-shadow-lg transition-transform group-hover:scale-110">
                     <div class="absolute inset-0 bg-cyan-400/20 blur-xl rounded-full scale-0 group-hover:scale-100 transition-transform"></div>
                 </div>
                 <div class="flex flex-col justify-center">
-                    <h1 class="font-bold text-base md:text-lg lg:text-xl leading-none tracking-wide font-serif">DKP MALUKU</h1>
+                    <h1 class="font-bold text-base md:text-lg lg:text-xl leading-none tracking-wide font-serif text-white">DKP MALUKU</h1>
                     <p class="text-[9px] md:text-xs text-cyan-200 uppercase tracking-widest mt-1">e-Retribusi & Perizinan</p>
                 </div>
             </div>
 
-            <div class="hidden md:flex gap-6 lg:gap-8 items-center">
+               <div class="hidden md:flex gap-6 lg:gap-8 items-center">
                 <a href="javascript:void(0)" onclick="showPage('landing')" class="font-medium text-sm hover:text-cyan-300 transition border-b-2 border-transparent hover:border-cyan-300 py-1">Beranda</a>
                 
                 <div class="relative group">
@@ -127,23 +120,9 @@
         <div id="mobile-menu" class="hidden md:hidden bg-maluku-deep border-t border-cyan-800">
             <div class="px-4 py-3 space-y-3">
                 <a href="javascript:void(0)" onclick="showPage('landing'); toggleMobileMenu()" class="block text-sm font-bold text-cyan-100 hover:text-white border-b border-cyan-800 pb-2">Beranda</a>
-                
-                <div class="space-y-2 pl-2">
-                    <p class="text-[10px] text-cyan-400 uppercase tracking-widest font-bold mb-1">Layanan Retribusi</p>
-                    <a href="{{ url('/transaksi') }}" class="block text-xs text-white hover:text-cyan-300 py-1">Parkir Khusus</a>
-                    <a href="{{ url('/tarif') }}" class="block text-xs text-white hover:text-cyan-300 py-1">Hasil Produksi</a>
-                    <a href="{{ url('/penjualan') }}" class="block text-xs text-white hover:text-cyan-300 py-1">Penggunaan Peralatan</a>
-                    <a href="{{ url('/pemanfaatan') }}" class="block text-xs text-white hover:text-cyan-300 py-1">Pemanfaatan Aset</a>
-                </div>
-
-                <div class="pt-2 border-t border-cyan-800 flex flex-col gap-2">
-                    <button onclick="showPage('dashboard'); toggleMobileMenu()" class="w-full text-center bg-cyan-600 text-white py-3 rounded-lg font-bold text-sm shadow-md">
-                        <i class="fa-solid fa-credit-card mr-2"></i> Bayar Retribusi Sekarang
-                    </button>
-                    <button onclick="showAdminLogin(); toggleMobileMenu()" class="w-full text-center border border-red-500/30 text-red-300 hover:text-white hover:bg-red-900/30 py-2 rounded-lg font-bold text-xs">
-                        <i class="fa-solid fa-lock mr-2"></i> Admin Login
-                    </button>
-                </div>
+                <button onclick="showPage('dashboard'); toggleMobileMenu()" class="w-full text-center bg-cyan-600 text-white py-3 rounded-lg font-bold text-sm shadow-md">
+                    <i class="fa-solid fa-credit-card mr-2"></i> Bayar Retribusi Sekarang
+                </button>
             </div>
         </div>
     </nav>
@@ -297,7 +276,7 @@
                     <div class="bg-white px-3 py-1.5 rounded-lg shadow-sm text-xs border border-gray-200 w-full md:w-auto text-center md:text-left"><span class="text-gray-500">Tanggal:</span> <span class="font-bold text-maluku-deep" id="currentDateDisplay"></span></div>
                 </div>
 
-                <div id="stats-container" class="hidden grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-6 md:mb-8">
+                <div id="stats-container" class="hidden grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-6 md:mb-8">
                     <div class="bg-white p-3 md:p-4 rounded-xl shadow-sm border-l-4 border-blue-500"><p class="text-[10px] text-gray-500 uppercase">Total Pendapatan</p><div class="text-sm md:text-2xl font-bold text-gray-800" id="statsTotalTransaksi">Rp 0</div></div>
                     <div class="bg-white p-3 md:p-4 rounded-xl shadow-sm border-l-4 border-cyan-500"><p class="text-[10px] text-gray-500 uppercase">Progres</p><div class="text-sm md:text-2xl font-bold text-gray-800" id="statsPersentasePendapatan">0%</div></div>
                     <div class="bg-white p-3 md:p-4 rounded-xl shadow-sm border-l-4 border-green-500"><p class="text-[10px] text-gray-500 uppercase">Transaksi</p><div class="text-sm md:text-2xl font-bold text-gray-800" id="statsJumlahTransaksi">0</div></div>
@@ -330,7 +309,6 @@
 
                         <div class="mb-6 md:mb-8">
                             <h4 class="font-bold text-xs md:text-sm text-gray-500 uppercase tracking-wide mb-3 md:mb-4 border-b pb-2">2. Rincian Layanan</h4>
-                            
                             <div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 mb-4 bg-gray-50 p-3 md:p-4 rounded-lg border border-gray-200 items-end">
                                 <div class="md:col-span-5">
                                     <label class="block text-xs font-bold text-gray-700 mb-1">Jenis Layanan</label>
@@ -364,23 +342,15 @@
                             </div>
 
                             <div class="overflow-x-auto rounded-lg border border-gray-200">
-                                <table class="w-full text-sm text-left whitespace-nowrap md:whitespace-normal">
+                                <table class="w-full text-sm text-left">
                                     <thead class="bg-gray-100 text-gray-600 font-bold uppercase text-xs">
-                                        <tr>
-                                            <th class="p-3 w-1/2">Uraian</th>
-                                            <th class="p-3 text-right">Subtotal</th>
-                                            <th class="p-3 text-center">Aksi</th>
-                                        </tr>
+                                        <tr><th class="p-3 w-1/2">Uraian</th><th class="p-3 text-right">Subtotal</th><th class="p-3 text-center">Aksi</th></tr>
                                     </thead>
                                     <tbody id="tabelKeranjang" class="bg-white text-gray-700 divide-y divide-gray-100">
                                         <tr id="emptyRow"><td colspan="3" class="p-6 text-center text-gray-400 italic text-xs">Keranjang kosong.</td></tr>
                                     </tbody>
                                     <tfoot class="bg-maluku-deep text-white font-bold">
-                                        <tr>
-                                            <td class="p-3 text-right uppercase text-xs tracking-wider">Total:</td>
-                                            <td class="p-3 text-right text-base md:text-lg text-cyan-300" id="grandTotal">Rp 0</td>
-                                            <td></td>
-                                        </tr>
+                                        <tr><td class="p-3 text-right uppercase text-xs tracking-wider">Total:</td><td class="p-3 text-right text-base md:text-lg text-cyan-300" id="grandTotal">Rp 0</td><td></td></tr>
                                     </tfoot>
                                 </table>
                             </div>
@@ -397,7 +367,7 @@
                         </div>
                     </div>
 
-                    <div id="paymentMethodSection" class="hidden border-t border-gray-200 bg-slate-50 p-4 md:p-6 animate-[fadeIn_0.5s_ease-out]">
+                    <div id="paymentMethodSection" class="hidden border-t border-gray-200 bg-slate-50 p-4 md:p-6 animate-fade-in">
                         <h4 class="font-bold text-base text-gray-800 mb-4 flex items-center gap-2"><i class="fa-regular fa-credit-card text-maluku-deep"></i> Metode Pembayaran</h4>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
                             <div class="bg-white p-3 md:p-4 rounded-lg border border-gray-200 shadow-sm">
@@ -424,20 +394,22 @@
                         <div id="detailPembayaran" class="hidden mt-6 p-4 md:p-6 bg-yellow-50 border border-yellow-200 rounded-lg text-center shadow-sm relative overflow-hidden">
                             <button onclick="tutupDetailPembayaran()" class="absolute top-2 right-2 text-yellow-600 hover:bg-yellow-100 rounded-full w-8 h-8 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
                             <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-yellow-300 to-yellow-500"></div>
-                            <div id="paymentInfoContent" class="hidden">
+                            <div id="paymentInfoContent">
                                 <p class="text-xs md:text-sm text-yellow-800 font-bold mb-2">Nomor Virtual Account</p>
                                 <div class="bg-white border border-gray-200 rounded-xl p-4 md:p-6 inline-block mb-4 w-full md:w-auto shadow-inner">
                                     <div id="nomorVA" class="flex flex-col items-center justify-center"></div>
                                 </div>
-                                <div class="w-full md:w-auto mx-auto">
-                                    <button onclick="cekStatusManual()" class="w-full md:w-auto px-6 py-3 bg-maluku-deep hover:bg-[#003857] text-white font-bold rounded-lg shadow-md flex justify-center items-center gap-2 transition text-sm"><i class="fa-solid fa-rotate"></i> Cek Status</button>
+                                <div class="flex justify-center w-full px-4">
+                                    <button onclick="cekStatusManual()" class="w-full md:w-64 px-6 py-3 bg-maluku-deep hover:bg-[#003857] text-white font-bold rounded-lg shadow-md flex justify-center items-center gap-2 transition text-sm">
+                                        <i class="fa-solid fa-rotate"></i> Cek Status Pembayaran
+                                    </button>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div id="hasilPencarian" class="hidden mt-8 bg-white rounded-xl overflow-hidden shadow-xl animate-[fadeIn_0.5s_ease-out] relative">
+                <div id="hasilPencarian" class="hidden mt-8 bg-white rounded-xl overflow-hidden shadow-xl animate-fade-in relative">
                     <button onclick="tutupHasilPencarian()" class="absolute top-3 right-3 text-white hover:text-gray-200 z-20"><i class="fa-solid fa-xmark text-xl"></i></button>
                     <div class="bg-green-600 text-white p-5 md:p-6 text-center">
                         <i class="fa-solid fa-circle-check text-4xl md:text-6xl mb-2 animate-bounce"></i>
@@ -478,12 +450,12 @@
         </div>
 
         <div id="security-page" class="hidden fade-in min-h-screen bg-slate-900 text-slate-300 font-mono">
-            <div class="bg-slate-950 border-b border-cyan-900/50 py-2 px-4 md:px-6 flex justify-between items-center text-[10px] md:text-xs sticky top-[60px] md:top-0 z-40">
+            <div class="bg-slate-950 border-b border-cyan-900/50 py-2 px-4 md:px-6 flex justify-between items-center text-[10px] md:text-xs">
                 <div class="flex gap-2 md:gap-4 overflow-x-auto">
-                    <div class="flex items-center gap-1 text-green-400 whitespace-nowrap"><span class="live-dot bg-green-500"></span> SECURE</div>
+                    <div class="flex items-center gap-1 text-green-400 whitespace-nowrap"><span class="live-dot"></span> SECURE</div>
                     <div class="flex items-center gap-1 text-cyan-400 whitespace-nowrap hidden sm:flex"><i class="fa-solid fa-shield-halved"></i> FIREWALL</div>
                 </div>
-                <div class="text-red-500 font-bold">ROOT</div>
+                <div class="text-red-500 font-bold">ROOT ACCESS</div>
             </div>
 
             <div class="p-4 md:p-6 container mx-auto max-w-7xl">
@@ -511,7 +483,7 @@
                     </div>
 
                     <div class="lg:col-span-2 space-y-4 md:space-y-6">
-                         <div class="bg-slate-800/80 border border-slate-700 rounded-lg p-4 relative h-64 md:h-[400px]">
+                        <div class="bg-slate-800/80 border border-slate-700 rounded-lg p-4 relative h-64 md:h-[400px]">
                             <div class="flex justify-between items-center mb-2">
                                 <h3 class="text-white font-bold text-xs"><i class="fa-solid fa-globe text-cyan-500 mr-2"></i> THREAT MAP</h3>
                                 <span class="px-2 py-0.5 bg-green-500/10 text-green-400 text-[10px] rounded border border-green-500/20" id="threatStatusBadge">SAFE</span>
@@ -546,7 +518,7 @@
     </footer>
 
     <script>
-       // --- VARIABEL GLOBAL ---
+    // --- VARIABEL GLOBAL ---
     let keranjang = [];
     let currentGrandTotal = 0;
     let selectedPaymentMethod = '';
@@ -554,28 +526,25 @@
     let myDoughnutChart = null;
     let securityChart = null;
 
-    // --- SETUP AWAL ---
     document.addEventListener('DOMContentLoaded', () => {
         const dateDisplay = document.getElementById('currentDateDisplay');
-        if(dateDisplay) {
-            dateDisplay.innerText = new Date().toLocaleDateString('id-ID', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
-        }
-        setTimeout(() => document.getElementById('pageLoader').classList.add('opacity-0'), 800);
-        setTimeout(() => document.getElementById('pageLoader').classList.add('hidden'), 1300);
+        if(dateDisplay) dateDisplay.innerText = new Date().toLocaleDateString('id-ID', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
         
-        // Init Security Chart dummy for visual
+        setTimeout(() => {
+            const loader = document.getElementById('pageLoader');
+            loader.classList.add('opacity-0');
+            setTimeout(() => loader.classList.add('hidden'), 500);
+        }, 800);
+        
         initSecurityChart();
     });
 
     const formatRupiah = (num) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num);
 
-    // --- NAVIGASI MOBILE (FUNGSI BARU) ---
     function toggleMobileMenu() {
-        const menu = document.getElementById('mobile-menu');
-        menu.classList.toggle('hidden');
+        document.getElementById('mobile-menu').classList.toggle('hidden');
     }
 
-    // --- LOGIKA KERANJANG ---
     function hitungEstimasi() {
         const h = parseInt(document.getElementById('jenisLayanan').value) || 0;
         const v = parseInt(document.getElementById('volumeItem').value) || 0;
@@ -606,17 +575,13 @@
         tbody.innerHTML = "";
         let gt = 0;
         if(keranjang.length === 0) {
-            tbody.innerHTML = `<tr id="emptyRow"><td colspan="3" class="p-4 text-center text-gray-400 italic text-xs">Belum ada item</td></tr>`;
+            tbody.innerHTML = `<tr id="emptyRow"><td colspan="3" class="p-4 text-center text-gray-400 italic text-xs">Keranjang kosong.</td></tr>`;
         } else {
             keranjang.forEach((item, i) => {
                 gt += item.total;
-                // Truncate name for mobile if too long
-                let displayName = item.nama;
-                if(window.innerWidth < 640 && displayName.length > 20) displayName = displayName.substring(0, 20) + '...';
-
                 tbody.innerHTML += `
                     <tr class="border-b text-xs md:text-sm">
-                        <td class="p-3">${displayName} <div class="text-[10px] text-gray-500 md:hidden">x${item.volume}</div><span class="hidden md:inline text-gray-500 text-xs">x${item.volume}</span></td>
+                        <td class="p-3">${item.nama} <span class="text-gray-500 text-xs">x${item.volume}</span></td>
                         <td class="p-3 text-right">${formatRupiah(item.total)}</td>
                         <td class="p-3 text-center"><button onclick="hapusItem(${i})" class="text-red-500 p-1"><i class="fa-solid fa-trash"></i></button></td>
                     </tr>`;
@@ -628,123 +593,120 @@
 
     function hapusItem(i) { keranjang.splice(i, 1); renderTabel(); }
 
-    // --- UI NAVIGATION ---
     function showPage(pageId) {
-        document.getElementById('landing-page').classList.add('hidden');
-        document.getElementById('dashboard-page').classList.add('hidden');
-        document.getElementById('security-page').classList.add('hidden');
-        
-        document.getElementById('pageId' + '-page' ? pageId + '-page' : 'landing-page').classList.remove('hidden');
-        if(pageId == 'dashboard') {
-             document.getElementById('dashboard-page').classList.remove('hidden');
-             document.getElementById('stats-container').classList.remove('hidden');
-             document.getElementById('stats-container').classList.add('grid');
-        } else if (pageId == 'security') {
-             document.getElementById('security-page').classList.remove('hidden');
-        } else {
-             document.getElementById('landing-page').classList.remove('hidden');
-        }
+        ['landing-page', 'dashboard-page', 'security-page'].forEach(id => document.getElementById(id).classList.add('hidden'));
+        document.getElementById(pageId + '-page').classList.remove('hidden');
+        if(pageId === 'dashboard') document.getElementById('stats-container').classList.replace('hidden', 'grid');
         window.scrollTo(0,0);
     }
 
     function showToast(message, type = 'error') {
         const container = document.getElementById('toast-container');
         const toast = document.createElement('div');
-        let borderClass = type === 'success' ? 'border-green-500' : 'border-red-500';
-        toast.className = `toast ${borderClass}`;
+        toast.className = `toast ${type === 'success' ? 'border-green-500' : 'border-red-500'}`;
         toast.innerHTML = `<span class="text-xs md:text-sm">${message}</span>`;
         container.appendChild(toast);
         setTimeout(() => toast.remove(), 4000);
     }
 
     function tampilkanMetodeBayar() {
-        if(keranjang.length === 0) { showToast("Keranjang kosong"); return; }
-        document.getElementById('paymentMethodSection').classList.remove('hidden');
-        // Scroll slightly down
-        setTimeout(() => document.getElementById('paymentMethodSection').scrollIntoView({behavior: 'smooth', block: 'start'}), 100);
+        if(keranjang.length === 0) { showToast("Keranjang masih kosong!"); return; }
+        const sect = document.getElementById('paymentMethodSection');
+        sect.classList.remove('hidden');
+        sect.scrollIntoView({behavior: 'smooth', block: 'start'});
     }
 
     function selectBank(el, bank) {
-        document.querySelectorAll('.payment-option').forEach(e => e.classList.remove('selected-method', 'border-cyan-500'));
-        el.classList.add('selected-method', 'border-cyan-500');
+        document.querySelectorAll('.payment-option').forEach(e => e.classList.remove('selected-method'));
+        el.classList.add('selected-method');
         selectedPaymentMethod = bank === 'maluku' ? 'Bank Maluku' : 'BRI';
         
-        const va = bank === 'maluku' ? "7701 7777 777" : "002 7777 777";
-        const html = `<div class="text-2xl md:text-3xl font-mono font-bold text-maluku-deep tracking-widest text-center">${va}</div>`;
-        
         document.getElementById('detailPembayaran').classList.remove('hidden');
-        document.getElementById('paymentInfoContent').classList.remove('hidden');
-        document.getElementById('nomorVA').innerHTML = html;
+        document.getElementById('nomorVA').innerHTML = `<div class="text-2xl md:text-3xl font-mono font-bold text-maluku-deep tracking-widest">7701 7777 777</div>`;
     }
 
     function selectQRIS(el) {
-        // Simple toggle for UI demo
-        selectBank(el, 'qris-dummy'); 
-        document.getElementById('nomorVA').innerHTML = '<i class="fa-solid fa-qrcode text-6xl"></i><div class="text-xs mt-2">Scan QR Code</div>';
+        document.querySelectorAll('.payment-option').forEach(e => e.classList.remove('selected-method'));
+        el.classList.add('selected-method');
+        selectedPaymentMethod = 'QRIS';
+        document.getElementById('detailPembayaran').classList.remove('hidden');
+        document.getElementById('nomorVA').innerHTML = '<i class="fa-solid fa-qrcode text-6xl"></i><div class="text-[10px] mt-2">PINDAI QRIS</div>';
     }
 
-    function cekStatusManual() { tampilkanKonfirmasiModal(); }
     function tutupDetailPembayaran() { document.getElementById('detailPembayaran').classList.add('hidden'); }
-    function tutupModal() { document.getElementById('confirmationModal').classList.add('hidden'); }
 
-    // --- OTP & PAYMENT LOGIC ---
-    function tampilkanKonfirmasiModal() {
+    function cekStatusManual() {
         const nama = document.getElementById('namaPembayar').value;
         const hp = document.getElementById('hpPembayar').value;
-        if(!nama || !hp) { showToast("Lengkapi Nama & No HP", "error"); document.getElementById('namaPembayar').focus(); return; }
+        if(!nama || !hp) { showToast("Lengkapi Nama & No HP!", "error"); return; }
 
         document.getElementById('modalNama').innerText = nama;
         document.getElementById('modalTotal').innerText = formatRupiah(currentGrandTotal);
         document.getElementById('modalHp').innerText = hp;
-        
-        document.getElementById('otpInput').value = ''; 
         document.getElementById('confirmationModal').classList.remove('hidden');
     }
 
+    function tutupModal() { document.getElementById('confirmationModal').classList.add('hidden'); }
+
     function kirimUlangOTP() {
-        const btn = document.getElementById('btnResendOTP');
-        const input = document.getElementById('otpInput');
-        btn.disabled = true; btn.innerText = "...";
-        setTimeout(() => {
-            const code = Math.floor(1000 + Math.random() * 9000);
-            btn.innerText = "Terkirim";
-            showToast(`OTP Debug: ${code}`, "success"); // Show OTP in toast for demo
-            setTimeout(() => { input.value = code; }, 500);
-        }, 1000);
+        showToast("OTP terkirim via WhatsApp", "success");
+        document.getElementById('otpInput').value = "123456";
     }
 
     async function prosesVerifikasi() {
         const otp = document.getElementById('otpInput').value;
-        if(otp.length < 4) { showToast("Masukkan OTP", "error"); return; }
-        
-        tutupModal();
-        document.getElementById('paymentMethodSection').classList.add('hidden');
-        
-        // Show Receipt UI
-        document.getElementById('hasilPencarian').classList.remove('hidden');
-        document.getElementById('hasilPencarian').scrollIntoView({behavior: 'smooth'});
-        
-        document.getElementById('receiptName').innerText = document.getElementById('namaPembayar').value;
-        document.getElementById('receiptTotal').innerText = formatRupiah(currentGrandTotal);
+        if(otp.length < 4) { 
+            showToast("Masukkan OTP!", "error"); 
+            return; 
+        }
 
-        const bar = document.getElementById('cloudProgressBar');
-        const title = document.getElementById('cloudTitle');
-        const text = document.getElementById('cloudText');
-        
-        bar.style.width = "40%";
-        title.innerText = "Menghubungkan Database...";
+        // --- SESUAIKAN DENGAN CONTROLLER (ARRAY ITEMS) ---
+        const payload = {
+            invoice_code: document.getElementById('kodeTransaksi').value,
+            customer_name: document.getElementById('namaPembayar').value,
+            customer_phone: document.getElementById('hpPembayar').value,
+            customer_address: document.getElementById('alamatPembayar').value,
+            payment_method: selectedPaymentMethod || 'Virtual Account',
+            total_amount: currentGrandTotal,
+            security_hash: btoa(document.getElementById('kodeTransaksi').value), // Simulasi hash
+            items: keranjang // Array items untuk TransactionDetail
+        };
 
-        // Simulate Network Request
-        setTimeout(() => {
-            bar.style.width = "100%";
-            bar.classList.remove('bg-blue-600');
-            bar.classList.add('bg-green-600');
-            title.innerText = "TERSIMPAN";
-            text.innerText = "Data aman di server.";
-            
-            document.getElementById('analytics-section').classList.remove('hidden');
-            initCharts();
-        }, 2000);
+        try {
+            const response = await fetch('/bayar', { // SESUAI ROUTE POST ANDA
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                tutupModal();
+                document.getElementById('paymentMethodSection').classList.add('hidden');
+                document.getElementById('hasilPencarian').classList.remove('hidden');
+                document.getElementById('hasilPencarian').scrollIntoView({behavior: 'smooth'});
+                
+                document.getElementById('receiptName').innerText = payload.customer_name;
+                document.getElementById('receiptTotal').innerText = formatRupiah(payload.total_amount);
+
+                const bar = document.getElementById('cloudProgressBar');
+                bar.style.width = "100%";
+                document.getElementById('cloudTitle').innerText = "DATABASE TERSINKRON";
+                document.getElementById('cloudText').innerText = "Data aman di server pusat.";
+                
+                showToast("Transaksi Berhasil Disimpan!", "success");
+                initCharts();
+            } else {
+                showToast(result.message || "Gagal simpan ke database!", "error");
+            }
+        } catch (error) {
+            showToast("Koneksi server terputus!", "error");
+        }
     }
 
     function initCharts() {
@@ -775,7 +737,6 @@
                  data: {
                      labels: Array.from({length: 20}, (_, i) => i),
                      datasets: [{
-                         label: 'Network Traffic',
                          data: Array.from({length: 20}, () => Math.floor(Math.random() * 50)),
                          borderColor: '#0ea5e9',
                          borderWidth: 1,
@@ -792,12 +753,11 @@
                      animation: false
                  }
              });
-             // Fake realtime update
              setInterval(() => {
                  if(document.getElementById('security-page').classList.contains('hidden')) return;
                  const data = securityChart.data.datasets[0].data;
                  data.shift();
-                 data.push(Math.floor(Math.random() * 50) + (Math.random() > 0.9 ? 30 : 0)); // Occasional spike
+                 data.push(Math.floor(Math.random() * 50));
                  securityChart.update('none');
              }, 1000);
          }
@@ -806,19 +766,12 @@
     function downloadBukti() {
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF();
-        doc.setFontSize(16);
-        doc.text("BUKTI PEMBAYARAN RETRIBUSI", 105, 20, null, null, "center");
-        doc.setFontSize(12);
-        doc.text(`Nama: ${document.getElementById('namaPembayar').value}`, 20, 40);
-        doc.text(`Total: ${formatRupiah(currentGrandTotal)}`, 20, 50);
-        doc.text(`ID: ${document.getElementById('kodeTransaksi').value}`, 20, 60);
-        doc.text("LUNAS", 105, 80, null, null, "center");
+        doc.text("BUKTI PEMBAYARAN DKP MALUKU", 10, 10);
+        doc.text(`Nama: ${document.getElementById('namaPembayar').value}`, 10, 20);
+        doc.text(`Total: ${formatRupiah(currentGrandTotal)}`, 10, 30);
         doc.save("Bukti-Retribusi.pdf");
     }
-    
-    function tutupHasilPencarian() { location.reload(); }
-    
-    // --- SECURITY DEMO ---
+
     function showAdminLogin() { document.getElementById('adminLoginModal').classList.remove('hidden'); }
     function closeAdminLogin() { document.getElementById('adminLoginModal').classList.add('hidden'); }
     function verifyAdmin() { 
@@ -826,9 +779,9 @@
             closeAdminLogin(); showPage('security');
         } else { showToast("ACCESS DENIED", "error"); }
     }
-    function resolveThreat() { location.reload(); }
     function simulateHack() { document.getElementById('hackAlertModal').classList.remove('hidden'); setTimeout(()=>document.getElementById('resolveBtn').disabled=false, 3000); }
-</script>
-   
+    function resolveThreat() { location.reload(); }
+    function tutupHasilPencarian() { location.reload(); }
+    </script>
 </body>
 </html>

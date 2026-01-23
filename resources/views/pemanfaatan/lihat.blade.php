@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>e-Pembayaran Retribusi | Dinas Perikanan Maluku</title>
     
     <!-- Tailwind CSS -->
@@ -171,6 +172,27 @@
             align-items: center;
             transition: opacity 0.5s ease;
         }
+        @media (max-width: 640px) {
+    #tabelKeranjang td, #tabelKeranjang th {
+        font-size: 0.75rem;
+        padding: 0.5rem;
+    }
+    .payment-option {
+        padding: 0.75rem;
+    }
+    #nomorVA .text-2xl {
+        font-size: 1.25rem;
+    }
+}
+
+/* Memastikan modal tidak kepotong di layar pendek */
+.modal-overlay {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    overflow-y: auto;
+}
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
@@ -1218,23 +1240,54 @@
 
         function tutupModal() { document.getElementById('confirmationModal').classList.add('hidden'); }
 
-        function prosesVerifikasi() {
-            tutupModal();
-            const btn = document.querySelector('button[onclick="tampilkanKonfirmasiModal()"]');
-            if(btn) { btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Memproses...'; btn.disabled = true; }
-            setTimeout(() => {
-                document.getElementById('paymentMethodSection').classList.add('hidden');
-                document.getElementById('receiptName').innerText = document.getElementById('namaPembayar').value;
-                document.getElementById('receiptTotal').innerText = formatRupiah(currentGrandTotal);
-                document.getElementById('receiptId').innerText = document.getElementById('kodeTransaksi').value;
-                document.getElementById('receiptMethod').innerText = selectedPaymentMethod;
-                const resultSection = document.getElementById('hasilPencarian');
-                resultSection.classList.remove('hidden');
-                resultSection.scrollIntoView({ behavior: 'smooth' });
-                animateCloudSync();
-                updateDashboardStats(true); 
-            }, 1500);
+    async function prosesVerifikasi() {
+    tutupModal();
+    
+    const payload = {
+        // Kunci di kiri harus SAMA dengan yang ada di Controller $request
+        invoice_code: document.getElementById('kodeTransaksi').value,
+        payer_name: document.getElementById('namaPembayar').value,
+        payer_id_number: document.getElementById('idPembayar').value || "-",
+        payer_address: document.getElementById('alamatPembayar').value || "-",
+        payment_method: selectedPaymentMethod,
+        total_amount: currentGrandTotal, // Sesuaikan dengan total_amount di migrasi
+        items: keranjang 
+    };
+
+    try {
+        const response = await fetch('/tambah/store', { 
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+            },
+            body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.status === 'success') {
+            // Update UI Struk
+            document.getElementById('receiptName').innerText = payload.payer_name;
+            document.getElementById('receiptTotal').innerText = formatRupiah(payload.total_amount);
+            document.getElementById('receiptId').innerText = payload.invoice_code;
+            document.getElementById('receiptMethod').innerText = payload.payment_method;
+            
+            document.getElementById('paymentMethodSection').classList.add('hidden');
+            document.getElementById('hasilPencarian').classList.remove('hidden');
+            document.getElementById('hasilPencarian').scrollIntoView({ behavior: 'smooth' });
+            
+            animateCloudSync(); 
+            updateDashboardStats(true);
+            showToast(result.message, "success");
+        } else {
+            showToast(result.message || "Gagal menyimpan data", "error");
         }
+    } catch (error) {
+        showToast("Koneksi ke server terputus!", "error");
+    }
+}
 
         function animateCloudSync() {
             const bar = document.getElementById('cloudProgressBar');

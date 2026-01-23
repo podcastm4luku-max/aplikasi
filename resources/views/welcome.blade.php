@@ -118,7 +118,7 @@
                     <button onclick="scrollToSection('statistik')" class="text-xs font-bold text-slate-500 hover:text-[#0f172a] transition uppercase tracking-widest">Tentang Sistem</button>
                     <button onclick="scrollToSection('potensi')" class="text-xs font-bold text-slate-500 hover:text-[#0f172a] transition uppercase tracking-widest">Data & Potensi</button>
                     <button onclick="scrollToSection('layanan')" class="text-xs font-bold text-slate-500 hover:text-[#0f172a] transition uppercase tracking-widest">Layanan</button>
-                    <a href="/retribusi" class="text-xs font-bold text-slate-500 hover:text-[#0f172a] transition uppercase tracking-widest">Pembayaran</a>
+                    <a href="/transaksi" class="text-xs font-bold text-slate-500 hover:text-[#0f172a] transition uppercase tracking-widest">Pembayaran</a>
                     <button onclick="switchPage('dashboard')" class="bg-[#0f172a] hover:bg-blue-900 text-white px-6 py-2.5 rounded-xl font-bold shadow-lg transition-all transform hover:-translate-y-0.5 active:scale-95 text-xs flex items-center gap-2 uppercase tracking-widest">
                         Portal Digital
                     </button>

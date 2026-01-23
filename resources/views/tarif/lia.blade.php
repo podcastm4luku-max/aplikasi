@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>e-Pembayaran Retribusi | Dinas Perikanan Maluku</title>
-    
+        <meta name="csrf-token" content="{{ csrf_token() }}">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
@@ -208,8 +208,9 @@
                         Retribusi Pajak Daerah
                         <i class="fa-solid fa-chevron-down text-[10px] transition-transform group-hover:rotate-180"></i>
                     </button>
-                    <div class="absolute top-full right-0 mt-2 w-64 bg-white rounded-2xl shadow-xl border border-slate-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2 z-50">
+                      <div class="absolute top-full right-0 mt-2 w-64 bg-white rounded-2xl shadow-xl border border-slate-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2 z-50">
                         <div class="p-2 space-y-1">
+                            <a href="{{ url('/retribusi') }}" class="block px-4 py-3 rounded-xl text-xs font-bold text-slate-500 hover:text-blue-600 hover:bg-slate-50 transition"><i class="fa-solid fa-anchor w-6"></i> Tarif retribusi</a>
                             <a href="{{ url('/transaksi') }}" class="block px-4 py-3 rounded-xl text-xs font-bold text-slate-500 hover:text-blue-600 hover:bg-slate-50 transition"><i class="fa-solid fa-anchor w-6"></i> Tarif Parkir Khusus</a>
                             <a href="{{ url('/tarif') }}" class="block px-4 py-3 rounded-xl text-xs font-bold text-slate-500 hover:text-blue-600 hover:bg-slate-50 transition"><i class="fa-solid fa-gavel w-6"></i> Hasil Produksi</a>
                             <a href="{{ url('/penjualan') }}" class="block px-4 py-3 rounded-xl text-xs font-bold text-slate-500 hover:text-blue-600 hover:bg-slate-50 transition"><i class="fa-solid fa-file-contract w-6"></i> Penggunaan Peralatan</a>
@@ -809,89 +810,9 @@
                                     <i class="fa-solid fa-file-pdf group-hover:scale-110 transition"></i> Unduh Tanda Terima Sah
                                 </button>
                             </div>
-
-                            <!-- Receipt Right: Cloud Sync & Archive -->
-                            <div class="flex-1 relative">
-                                <div id="cloudStatusContainer" class="h-full bg-blue-50 border border-blue-100 rounded-lg p-5 flex flex-col justify-center items-center text-center transition-all duration-500">
-                                    <div id="cloudIcon" class="w-12 h-12 bg-white rounded-full shadow-sm text-blue-600 flex items-center justify-center mb-3">
-                                        <i class="fa-solid fa-cloud-arrow-up text-xl animate-pulse"></i>
-                                    </div>
-                                    <h5 id="cloudTitle" class="text-sm font-bold text-blue-900 mb-2">Sinkronisasi Server</h5>
-                                    <div class="w-full bg-gray-200 rounded-full h-2 mb-2 overflow-hidden max-w-[200px]">
-                                        <div id="cloudProgressBar" class="bg-blue-600 h-2 rounded-full transition-all duration-1000" style="width: 5%"></div>
-                                    </div>
-                                    <p id="cloudText" class="text-xs text-blue-700">Menghubungkan ke elaporanretribusidaerah@gmail.com...</p>
-                                </div>
-
-                                <!-- NEW: Server Archive Panel (Hidden by default) -->
-                                <div id="serverArchive" class="hidden h-full bg-slate-800 text-white rounded-lg p-5 flex flex-col relative overflow-hidden shadow-inner animate-[fadeIn_0.5s_ease-out]">
-                                    <!-- Header -->
-                                    <div class="flex justify-between items-center border-b border-slate-600 pb-3 mb-3">
-                                        <div class="flex items-center gap-2">
-                                            <i class="fa-solid fa-server text-cyan-400"></i>
-                                            <span class="font-mono text-sm font-bold text-cyan-200">ARSIP SERVER DKP</span>
-                                        </div>
-                                        <div class="flex gap-1">
-                                            <div class="w-2 h-2 rounded-full bg-red-500"></div>
-                                            <div class="w-2 h-2 rounded-full bg-yellow-500"></div>
-                                            <div class="w-2 h-2 rounded-full bg-green-500"></div>
-                                        </div>
-                                    </div>
-
-                                    <!-- Table Data Content -->
-                                    <div class="flex-grow overflow-y-auto z-10 border border-slate-700 rounded bg-slate-900/50 mb-3 relative">
-                                        <table class="w-full text-left border-collapse">
-                                            <thead class="bg-slate-700 text-[10px] uppercase text-slate-300 sticky top-0">
-                                                <tr>
-                                                    <th class="p-2 font-semibold">No</th>
-                                                    <th class="p-2 font-semibold">ID File</th>
-                                                    <th class="p-2 font-semibold">Pengirim</th>
-                                                    <th class="p-2 text-right font-semibold">Nominal</th>
-                                                    <th class="p-2 text-center font-semibold">Aksi</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody id="archiveTableBody" class="text-[10px] font-mono text-slate-200 divide-y divide-slate-700">
-                                                <!-- Rows will be injected here by JS -->
-                                            </tbody>
-                                        </table>
-                                        <!-- Empty State -->
-                                        <div id="emptyArchiveState" class="absolute inset-0 flex flex-col items-center justify-center text-slate-500 pointer-events-none hidden">
-                                            <i class="fa-regular fa-folder-open text-3xl mb-2"></i>
-                                            <span class="text-[10px]">Belum ada data arsip</span>
-                                        </div>
-                                    </div>
-
-                                    <!-- Google Drive Link -->
-                                    <div class="mt-auto pt-2 border-t border-slate-700 text-center z-10 bg-slate-800">
-                                        <a href="https://drive.google.com/drive/u/0/folders/1LB69wkCCJpX8FboPSjHHVIbjJGaB5N8H" target="_blank" class="text-[10px] text-green-400 hover:text-green-300 flex items-center justify-center gap-2 transition group p-2 bg-slate-700/50 rounded hover:bg-slate-700">
-                                            <i class="fa-brands fa-google-drive text-lg group-hover:scale-110 transition"></i>
-                                            <span class="underline decoration-dotted underline-offset-2">Buka Folder Google Drive DKP</span>
-                                            <i class="fa-solid fa-arrow-up-right-from-square text-[8px]"></i>
-                                        </a>
-                                        
-                                        <div class="mt-2 flex justify-end">
-                                            <button onclick="hapusArsip('all')" class="text-[10px] text-red-400 hover:text-red-300 flex items-center gap-1 opacity-70 hover:opacity-100 transition">
-                                                <i class="fa-solid fa-trash-can"></i> Hapus Semua (Reset)
-                                            </button>
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="absolute -bottom-4 -right-4 opacity-5 pointer-events-none"><i class="fa-solid fa-database text-8xl text-white"></i></div>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </div>
-
-                <!-- CHARTS AREA -->
-                <div id="analytics-section" class="hidden mt-12 fade-in">
-                    <h3 class="text-xl font-bold text-gray-800 mb-6 border-l-4 border-maluku-deep pl-4">Statistik Kontribusi Anda</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div class="bg-white p-6 rounded-xl shadow-sm"><h4 class="text-sm font-bold text-gray-500 mb-4 uppercase text-center">Tren Pendapatan Daerah</h4><div class="h-64"><canvas id="lineChart"></canvas></div></div>
-                        <div class="bg-white p-6 rounded-xl shadow-sm"><h4 class="text-sm font-bold text-gray-500 mb-4 uppercase text-center">Sebaran Sektor</h4><div class="h-64 flex justify-center"><canvas id="doughnutChart"></canvas></div></div>
-                    </div>
-                </div>
-
             </div>
         </div>
     </main>
@@ -905,591 +826,245 @@
     </footer>
 
     <!-- JAVASCRIPT LOGIC -->
-    <script>
-        let myLineChart = null;
-        let myDoughnutChart = null;
-        let serverArchives = []; // Array untuk menyimpan data arsip
+  <script>
+    // --- VARIABEL GLOBAL ---
+    let keranjang = [];
+    let currentGrandTotal = 0;
+    let selectedPaymentMethod = '';
+    let myLineChart = null;
+    let myDoughnutChart = null;
+    let timerInterval = null;
 
-        document.addEventListener('DOMContentLoaded', () => {
-            const dateDisplay = document.getElementById('currentDateDisplay');
-            if(dateDisplay) {
-                const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-                dateDisplay.innerText = new Date().toLocaleDateString('id-ID', options);
-            }
-            const clockEl = document.getElementById('clock');
-            if(clockEl) {
-                setInterval(() => { clockEl.innerText = new Date().toLocaleTimeString('id-ID'); }, 1000);
-            }
+    // --- SETUP AWAL ---
+    document.addEventListener('DOMContentLoaded', () => {
+        const dateDisplay = document.getElementById('currentDateDisplay');
+        if(dateDisplay) {
+            dateDisplay.innerText = new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        }
+        const clockEl = document.getElementById('clock');
+        if(clockEl) {
+            setInterval(() => { clockEl.innerText = new Date().toLocaleTimeString('id-ID'); }, 1000);
+        }
+        setTimeout(() => {
+            document.getElementById('pageLoader').classList.add('hidden');
+        }, 800);
+    });
+
+    const formatRupiah = (num) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num);
+
+    function showPage(pageId) {
+        ['landing-page', 'dashboard-page'].forEach(id => {
+            const el = document.getElementById(id);
+            if(el) el.classList.add('hidden');
+        });
+        const target = document.getElementById(pageId + '-page');
+        if(target) target.classList.remove('hidden');
+        if(pageId === 'dashboard') document.getElementById('stats-container').classList.replace('hidden', 'grid');
+        window.scrollTo(0,0);
+    }
+
+    function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+
+    function showToast(message, type = 'error') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        let iconClass = type === 'success' ? 'fa-circle-check text-green-500' : 'fa-circle-exclamation text-red-500';
+        let borderClass = type === 'success' ? 'border-green-500' : 'border-red-500';
+        toast.className = `toast ${borderClass}`;
+        toast.innerHTML = `<i class="fa-solid ${iconClass} text-lg"></i><span>${message}</span>`;
+        container.appendChild(toast);
+        setTimeout(() => { toast.remove(); }, 4000);
+    }
+
+    function hitungEstimasi() {
+        const h = parseInt(document.getElementById('jenisLayanan').value) || 0;
+        const v = parseInt(document.getElementById('volumeItem').value) || 0;
+        document.getElementById('estimasiSubtotal').value = formatRupiah(h * v);
+    }
+
+    function tambahItem() {
+        const select = document.getElementById('jenisLayanan');
+        const qtyInput = document.getElementById('volumeItem');
+        const namaPembayar = document.getElementById('namaPembayar').value;
+        if (!namaPembayar) { showToast("Isi Nama Pembayar!"); return; }
+        if (!select.value) { showToast("Pilih layanan!"); return; }
+
+        if (!document.getElementById('kodeTransaksi').value) {
+            document.getElementById('kodeTransaksi').value = `INV/DKP/2026/TX${Math.floor(1000 + Math.random() * 9000)}`;
+        }
+
+        keranjang.push({
+            nama: select.options[select.selectedIndex].text,
+            harga: parseInt(select.value),
+            volume: parseInt(qtyInput.value),
+            total: parseInt(select.value) * parseInt(qtyInput.value)
+        });
+        renderTabel();
+        select.value = ""; qtyInput.value = "1";
+    }
+
+    function renderTabel() {
+        const tbody = document.getElementById('tabelKeranjang');
+        tbody.innerHTML = "";
+        let gt = 0;
+        if (keranjang.length === 0) {
+            tbody.innerHTML = `<tr id="emptyRow"><td colspan="3" class="p-6 text-center text-gray-400 italic">Daftar item kosong.</td></tr>`;
+        } else {
+            keranjang.forEach((item, i) => {
+                gt += item.total;
+                tbody.innerHTML += `<tr class="border-b"><td class="p-3"><b>${item.nama}</b></td><td class="p-3 text-right font-bold">${formatRupiah(item.total)}</td><td class="p-3 text-center"><button onclick="hapusItem(${i})" class="text-red-400"><i class="fa-solid fa-trash"></i></button></td></tr>`;
+            });
+        }
+        currentGrandTotal = gt;
+        document.getElementById('grandTotal').innerText = formatRupiah(gt);
+    }
+
+    function hapusItem(i) { keranjang.splice(i, 1); renderTabel(); }
+
+    function tampilkanMetodeBayar() {
+        if (keranjang.length === 0) return showToast("Keranjang kosong!");
+        document.getElementById('paymentMethodSection').classList.remove('hidden');
+        document.getElementById('paymentMethodSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function selectBank(el, name) {
+        document.querySelectorAll('.payment-option').forEach(e => e.classList.remove('selected-method'));
+        el.classList.add('selected-method');
+        selectedPaymentMethod = "VA " + name.toUpperCase();
+        document.getElementById('detailPembayaran').classList.remove('hidden');
+        document.getElementById('nomorVA').innerText = `8101 2026 ${Math.floor(Math.random()*8999)+1000} ${Math.floor(Math.random()*8999)+1000}`;
+        startTimer(30); // Mulai hitung mundur 30 menit
+    }
+
+    function selectQRIS(el) {
+        document.querySelectorAll('.payment-option').forEach(e => e.classList.remove('selected-method'));
+        el.classList.add('selected-method');
+        selectedPaymentMethod = "QRIS";
+        document.getElementById('detailPembayaran').classList.remove('hidden');
+        document.getElementById('nomorVA').innerHTML = '<i class="fa-solid fa-qrcode text-7xl"></i>';
+        startTimer(15); // QRIS biasanya lebih cepat (15 menit)
+    }
+
+    function startTimer(durationMinutes) {
+        if(timerInterval) clearInterval(timerInterval);
+        let timer = durationMinutes * 60;
+        const display = document.getElementById('waktuExp');
+        
+        timerInterval = setInterval(() => {
+            let minutes = parseInt(timer / 60, 10);
+            let seconds = parseInt(timer % 60, 10);
+            minutes = minutes < 10 ? "0" + minutes : minutes;
+            seconds = seconds < 10 ? "0" + seconds : seconds;
+            if(display) display.innerText = minutes + ":" + seconds;
+            if (--timer < 0) clearInterval(timerInterval);
+        }, 1000);
+    }
+
+    function tutupDetailPembayaran() { 
+        document.getElementById('detailPembayaran').classList.add('hidden'); 
+        if(timerInterval) clearInterval(timerInterval);
+    }
+    
+    function tutupModal() { document.getElementById('confirmationModal').classList.add('hidden'); }
+
+    function cekStatusManual() {
+        const btn = document.getElementById('btnCekStatus');
+        const scanContainer = document.getElementById('systemScanning');
+        const statusText = document.getElementById('paymentStatusText');
+        const nama = document.getElementById('namaPembayar').value;
+
+        if (!nama) { showToast("Isi nama di form atas!", "error"); return; }
+
+        btn.disabled = true;
+        btn.classList.add('opacity-50');
+        scanContainer.classList.remove('hidden');
+        statusText.innerHTML = '<span class="text-blue-600 animate-pulse">Memeriksa Database Bank...</span>';
+
+        setTimeout(() => {
+            statusText.innerHTML = '<span class="text-green-600 font-bold">DANA DITERIMA!</span>';
+            setTimeout(() => {
+                document.getElementById('modalNama').innerText = nama;
+                document.getElementById('modalTotal').innerText = formatRupiah(currentGrandTotal);
+                document.getElementById('confirmationModal').classList.remove('hidden');
+                btn.disabled = false;
+                btn.classList.remove('opacity-50');
+                scanContainer.classList.add('hidden');
+            }, 1000);
+        }, 2000);
+    }
+
+    // --- INTEGRASI DATABASE (SINKRON DENGAN CONTROLLER) ---
+ async function prosesVerifikasi() {
+    const btn = document.querySelector('#confirmationModal button.bg-maluku-deep');
+    btn.disabled = true;
+    btn.innerText = "Menyimpan...";
+
+    // Data yang dikirim harus pas dengan $request di Controller
+    const payload = {
+        kode_transaksi: document.getElementById('kodeTransaksi').value,
+        nama_pembayar: document.getElementById('namaPembayar').value,
+        identitas_pembayar: document.getElementById('idPembayar').value || "-",
+        alamat_pembayar: document.getElementById('alamatPembayar').value || "-",
+        metode_pembayaran: selectedPaymentMethod,
+        total_bayar: currentGrandTotal,
+        items: keranjang 
+    };
+
+    try {
+        const response = await fetch('/retribusi/store', { // Pastikan Route ini benar di web.php
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+            },
+            body: JSON.stringify(payload)
         });
 
-        function showToast(message, type = 'error') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            let iconClass = type === 'success' ? 'fa-circle-check text-green-500' : 'fa-circle-exclamation text-red-500';
-            let borderClass = type === 'success' ? 'border-green-500' : 'border-red-500';
-            toast.className = `toast ${borderClass}`;
-            toast.innerHTML = `<i class="fa-solid ${iconClass} text-lg"></i><span>${message}</span>`;
-            container.appendChild(toast);
-            setTimeout(() => { toast.style.animation = 'slideIn 0.3s ease-in reverse forwards'; setTimeout(() => toast.remove(), 300); }, 3000);
-        }
+        const result = await response.json();
 
-        function showPage(pageId, sectionId = null) {
-            const loader = document.getElementById('pageLoader');
-            loader.classList.remove('opacity-0');
-            setTimeout(() => {
-                const landing = document.getElementById('landing-page');
-                const dashboard = document.getElementById('dashboard-page');
-                if (pageId === 'dashboard') {
-                    landing.classList.add('hidden');
-                    dashboard.classList.remove('hidden');
-                    document.getElementById('stats-container').classList.remove('hidden');
-                    document.getElementById('stats-container').classList.add('grid');
-                    window.scrollTo({ top: 0 });
-                } else {
-                    dashboard.classList.add('hidden');
-                    landing.classList.remove('hidden');
-                    if (sectionId) {
-                        setTimeout(() => {
-                            const element = document.getElementById(sectionId);
-                            if (element) {
-                                const headerOffset = 80;
-                                const elementPosition = element.getBoundingClientRect().top;
-                                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-                                window.scrollTo({ top: offsetPosition, behavior: "smooth" });
-                            }
-                        }, 50); 
-                    } else {
-                        window.scrollTo({ top: 0 });
-                    }
-                }
-                loader.classList.add('opacity-0');
-            }, 400);
-        }
-
-        function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
-
-        let keranjang = [];
-        let currentGrandTotal = 0;
-        let selectedPaymentMethod = '';
-        let statsTotal = 0;
-        let statsCount = 0;
-        const TARGET_HARIAN = 50000000; 
-
-        function formatRupiah(amount) {
-            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(amount);
-        }
-
-        function hitungEstimasi() {
-            const select = document.getElementById('jenisLayanan');
-            const qtyInput = document.getElementById('volumeItem');
-            const estimasiInput = document.getElementById('estimasiSubtotal');
-            const harga = parseInt(select.value) || 0;
-            const volume = parseInt(qtyInput.value) || 0;
-            const total = harga * volume;
-            if(estimasiInput) { estimasiInput.value = formatRupiah(total); }
-        }
-
-        function updateDashboardStats(isPaid) {
-            if (isPaid) {
-                statsTotal += currentGrandTotal;
-                document.getElementById('statsTotalTransaksi').innerText = formatRupiah(statsTotal);
-                let percentage = (statsTotal / TARGET_HARIAN) * 100;
-                document.getElementById('statsPersentasePendapatan').innerText = percentage.toFixed(2) + "%";
-                statsCount += 1;
-                document.getElementById('statsJumlahTransaksi').innerText = statsCount;
-                const heroCounter = document.getElementById('heroTransaksiCount');
-                if(heroCounter) { heroCounter.innerText = statsCount; }
-                document.getElementById('statsTagihanAktif').innerText = "0";
-            } else {
-                if (keranjang.length > 0) { document.getElementById('statsTagihanAktif').innerText = "1"; } 
-                else { document.getElementById('statsTagihanAktif').innerText = "0"; }
-            }
-        }
-
-        function tambahItem() {
-            const select = document.getElementById('jenisLayanan');
-            const qtyInput = document.getElementById('volumeItem');
-            const namaPembayar = document.getElementById('namaPembayar').value;
-            if (namaPembayar.trim() === "") { showToast("Mohon isi Nama Pembayar terlebih dahulu."); document.getElementById('namaPembayar').focus(); return; }
-            if (!select.value) { showToast("Silakan pilih jenis layanan."); return; }
-            if (qtyInput.value < 1) { showToast("Volume minimal 1."); return; }
-
-            const kodeInput = document.getElementById('kodeTransaksi');
-            if (kodeInput.value.trim() === "") {
-                const now = new Date();
-                const random = Math.floor(1000 + Math.random() * 9000);
-                const code = `INV/DKP/${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}/${random}`;
-                kodeInput.value = code;
-                kodeInput.classList.add('auto-generated');
-            }
-
-            const harga = parseInt(select.value);
-            const volume = parseInt(qtyInput.value);
-            const namaLayanan = select.options[select.selectedIndex].text;
-            const subtotal = harga * volume;
-
-            keranjang.push({ id: Date.now(), nama: namaLayanan, volume: volume, harga: harga, total: subtotal });
-            renderTabel();
-            updateDashboardStats(false);
-            select.value = ""; qtyInput.value = "1";
-        }
-
-        function renderTabel() {
-            const tbody = document.getElementById('tabelKeranjang');
-            tbody.innerHTML = "";
-            let grandTotal = 0;
-            if (keranjang.length === 0) {
-                tbody.innerHTML = `<tr id="emptyRow"><td colspan="3" class="p-6 text-center text-gray-400 italic">Silakan pilih layanan dan klik Tambah.</td></tr>`;
-                document.getElementById('kodeTransaksi').value = "";
-                document.getElementById('kodeTransaksi').classList.remove('auto-generated');
-            } else {
-                keranjang.forEach((item, index) => {
-                    grandTotal += item.total;
-                    tbody.innerHTML += `<tr class="border-b hover:bg-gray-50 transition"><td class="p-3"><div class="font-bold text-gray-800">${item.nama}</div></td><td class="p-3 text-right font-bold text-maluku-deep">${formatRupiah(item.total)}</td><td class="p-3 text-center"><button onclick="hapusItem(${index})" class="text-red-400 hover:text-red-600 hover:bg-red-50 p-2 rounded-full transition"><i class="fa-solid fa-trash"></i></button></td></tr>`;
-                });
-            }
-            document.getElementById('grandTotal').innerText = formatRupiah(grandTotal);
-            currentGrandTotal = grandTotal;
-        }
-
-        function hapusItem(index) {
-            keranjang.splice(index, 1);
-            renderTabel();
-            updateDashboardStats(false);
-        }
-
-        function tampilkanMetodeBayar() {
-            if (keranjang.length === 0) { showToast("Keranjang masih kosong. Mohon tambahkan item layanan."); return; }
-            const section = document.getElementById('paymentMethodSection');
-            section.classList.remove('hidden');
-            section.scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function clearSelections() {
-            document.querySelectorAll('.payment-option').forEach(el => {
-                el.classList.remove('selected-method');
-                const icon = el.querySelector('.check-icon');
-                if(icon) { icon.classList.remove('text-cyan-500'); icon.classList.add('text-gray-200'); }
-            });
-        }
-
-        function initPaymentStatusUI() {
-            const statusEl = document.getElementById('paymentStatusText');
-            const btnContainer = document.getElementById('actionContainer');
-            const scanContainer = document.getElementById('systemScanning');
-            const btn = document.getElementById('btnCekStatus');
-            if(btnContainer) btnContainer.classList.remove('hidden');
-            if(scanContainer) scanContainer.classList.add('hidden');
-            if(btn) {
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fa-solid fa-rotate"></i> Cek Status Pembayaran';
-                btn.classList.remove('bg-gray-400', 'cursor-not-allowed');
-                btn.classList.add('bg-maluku-deep', 'hover:bg-[#003857]');
-            }
-            let currentVA = '...';
-            const vaElement = document.querySelector('#nomorVA .font-mono');
-            if (vaElement) { currentVA = vaElement.innerText; }
-            if(statusEl) { statusEl.innerHTML = `<div class="flex items-center gap-2 text-yellow-700 bg-yellow-100 px-3 py-1 rounded-full text-xs animate-pulse-slow"><span class="live-dot bg-yellow-500"></span><span>Menunggu Dana Masuk: <b>${currentVA}</b></span></div>`; }
-        }
-
-        function selectBank(el, bankName) {
-            clearSelections();
-            el.classList.add('selected-method');
-            const icon = el.querySelector('.check-icon');
-            if(icon) { icon.classList.remove('text-gray-200'); icon.classList.add('text-cyan-500'); }
-            selectedPaymentMethod = `Virtual Account ${bankName === 'antarbank' ? 'Antar Bank (ATM Bersama)' : bankName.toUpperCase()}`;
-            let va = "";
-            let infoText = "Salin Nomor";
-            if (bankName === 'mandiri') { va = "1520015286830"; } 
-            else if (bankName === 'antarbank') { const random = Math.floor(Math.random() * 10000000); va = `009 (BNI) 988 2026 ${String(random).padStart(6, '0')}`; infoText = "Kode Bank (009) + No. VA"; } 
-            else { const prefix = bankName === 'maluku' ? '8101' : '1284'; const random = Math.floor(Math.random() * 1000000000); va = `${prefix} 2026 ${String(random).match(/.{1,4}/g).join(' ')}`; }
-            document.getElementById('detailPembayaran').classList.remove('hidden');
-            document.getElementById('nomorVA').innerHTML = `<div class="text-sm text-gray-500 mb-1">Nomor Virtual Account</div><div class="text-2xl font-mono font-bold text-maluku-deep tracking-wider text-center">${va}</div><div class="text-xs text-cyan-600 font-bold mt-2 cursor-pointer hover:underline text-center"><i class="fa-regular fa-copy"></i> ${infoText}</div>`;
-            const tomorrow = new Date(new Date().getTime() + 24 * 60 * 60 * 1000);
-            document.getElementById('waktuExp').innerText = tomorrow.toLocaleTimeString('id-ID', {hour: '2-digit', minute:'2-digit'}) + ' WIB';
-            initPaymentStatusUI();
-        }
-
-        function selectQRIS(el) {
-            clearSelections();
-            el.classList.add('selected-method');
-            selectedPaymentMethod = "QRIS Bersama";
-            document.getElementById('detailPembayaran').classList.remove('hidden');
-            document.getElementById('nomorVA').innerHTML = `<i class="fa-solid fa-qrcode text-8xl text-gray-800 mb-2"></i><div class="text-xs font-mono bg-gray-100 px-2 py-1 rounded">NMID: ID2026DKPMALUKU</div>`;
-            document.getElementById('waktuExp').innerText = "30 Menit";
-            initPaymentStatusUI();
-        }
-
-        function cekStatusManual() {
-            const btn = document.getElementById('btnCekStatus');
-            const scanContainer = document.getElementById('systemScanning');
-            const statusEl = document.getElementById('paymentStatusText');
-            let currentVA = document.querySelector('#nomorVA .font-mono')?.innerText || '1520015286830';
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-satellite-dish fa-spin"></i> Sinkronisasi Data...';
-            btn.classList.replace('bg-maluku-deep', 'bg-slate-400');
-            btn.classList.remove('hover:bg-[#003857]');
-            btn.classList.add('cursor-not-allowed');
-            scanContainer.classList.remove('hidden');
-            if(statusEl) { statusEl.innerHTML = `<div class="flex items-center gap-2 text-blue-600 bg-blue-50 px-4 py-2 rounded-full text-xs font-bold animate-pulse"><i class="fa-solid fa-server"></i><span>Menghubungkan Server Bank...</span></div>`; }
-            setTimeout(() => {
-                if(statusEl) { statusEl.innerHTML = `<div class="flex items-center gap-2 text-purple-600 bg-purple-50 px-4 py-2 rounded-full text-xs font-bold"><i class="fa-solid fa-magnifying-glass fa-bounce"></i><span>Cek Mutasi: ${currentVA}...</span></div>`; }
-                const scanText = scanContainer.querySelector('span');
-                if(scanText) scanText.innerText = "Validasi Transaksi Masuk...";
-                setTimeout(() => {
-                    if(statusEl) { statusEl.innerHTML = `<div class="flex items-center gap-2 text-green-700 bg-green-100 px-5 py-2 rounded-full text-sm font-bold animate-[bounce_1s_infinite]"><i class="fa-solid fa-circle-check text-xl"></i><span>PEMBAYARAN VALID</span></div>`; }
-                    btn.innerHTML = '<i class="fa-solid fa-check"></i> Berhasil!';
-                    btn.classList.replace('bg-slate-400', 'bg-green-600');
-                    btn.classList.replace('text-slate-500', 'text-white'); 
-                    const total = document.getElementById('grandTotal').innerText;
-                    showToast(`Valid! Dana ${total} diterima.`, 'success');
-                    setTimeout(() => { prosesVerifikasi(); }, 2000);
-                }, 2000); 
-            }, 1500); 
-        }
-
-        function tutupDetailPembayaran() {
-            document.getElementById('detailPembayaran').classList.add('hidden');
-            clearSelections();
-            const statusEl = document.getElementById('paymentStatusText');
-            if(statusEl) statusEl.innerHTML = '';
-        }
-
-        function tutupHasilPencarian() {
-            document.getElementById('hasilPencarian').classList.add('hidden');
-            document.getElementById('jenisLayanan').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-
-        function tampilkanKonfirmasiModal() {
-            document.getElementById('modalNama').innerText = document.getElementById('namaPembayar').value;
-            document.getElementById('modalTotal').innerText = formatRupiah(currentGrandTotal);
-            document.getElementById('confirmationModal').classList.remove('hidden');
-        }
-
-        function tutupModal() { document.getElementById('confirmationModal').classList.add('hidden'); }
-
-        function prosesVerifikasi() {
+        if (response.ok && result.status === 'success') {
             tutupModal();
-            const btn = document.querySelector('button[onclick="tampilkanKonfirmasiModal()"]');
-            if(btn) { btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Memproses...'; btn.disabled = true; }
-            setTimeout(() => {
-                document.getElementById('paymentMethodSection').classList.add('hidden');
-                document.getElementById('receiptName').innerText = document.getElementById('namaPembayar').value;
-                document.getElementById('receiptTotal').innerText = formatRupiah(currentGrandTotal);
-                document.getElementById('receiptId').innerText = document.getElementById('kodeTransaksi').value;
-                document.getElementById('receiptMethod').innerText = selectedPaymentMethod;
-                const resultSection = document.getElementById('hasilPencarian');
-                resultSection.classList.remove('hidden');
-                resultSection.scrollIntoView({ behavior: 'smooth' });
-                animateCloudSync();
-                updateDashboardStats(true); 
-            }, 1500);
-        }
-
-        function animateCloudSync() {
-            const bar = document.getElementById('cloudProgressBar');
-            const title = document.getElementById('cloudTitle');
-            const text = document.getElementById('cloudText');
-            const cloudContainer = document.getElementById('cloudStatusContainer');
-            const archiveContainer = document.getElementById('serverArchive');
-
-            const nama = document.getElementById('namaPembayar').value || "-";
-            const total = document.getElementById('grandTotal').innerText;
-            const trxId = document.getElementById('kodeTransaksi').value;
-            const bank = selectedPaymentMethod;
-            const alamat = document.getElementById('alamatPembayar').value || "-";
-
-            // Push to data array
-            serverArchives.push({
-                id: trxId,
-                nama: nama,
-                bank: bank,
-                total: total,
-                waktu: new Date().toLocaleString('id-ID'),
-                alamat: alamat
-            });
-
-            // Step 1: Uploading
-            setTimeout(() => {
-                bar.style.width = "40%";
-                title.innerText = "Mengunggah Data...";
-                text.innerText = "Menghubungkan ke Google Drive API...";
-            }, 500);
-
-            // Step 2: Finalizing
-            setTimeout(() => {
-                bar.style.width = "80%";
-                title.innerText = "Sinkronisasi Cloud...";
-                text.innerText = "Menyimpan Invoice ke Folder DKP...";
-            }, 1500);
-
-            // Step 3: Done & Switch to Archive View
-            setTimeout(() => {
-                bar.style.width = "100%";
-                
-                // Hide Cloud Sync, Show Archive
-                cloudContainer.classList.add('hidden');
-                archiveContainer.classList.remove('hidden');
-
-                // Render Table Data
-                renderArchiveTable();
-                
-                // Show Analytics Charts
-                document.getElementById('analytics-section').classList.remove('hidden');
-                initCharts();
-
-            }, 2500);
-        }
-
-        // --- NEW: Render Archive Table ---
-        function renderArchiveTable() {
-            const tbody = document.getElementById('archiveTableBody');
-            const emptyState = document.getElementById('emptyArchiveState');
-            
-            tbody.innerHTML = '';
-
-            if (serverArchives.length === 0) {
-                emptyState.classList.remove('hidden');
-            } else {
-                emptyState.classList.add('hidden');
-                serverArchives.forEach((data, index) => {
-                    const row = document.createElement('tr');
-                    row.className = "hover:bg-slate-800 transition border-b border-slate-700 last:border-0";
-                    row.innerHTML = `
-                        <td class="p-2 text-slate-400">${index + 1}</td>
-                        <td class="p-2 font-mono text-white" title="${data.id}">${data.id.split('/').pop()}</td>
-                        <td class="p-2 truncate max-w-[80px]" title="${data.nama}">${data.nama}</td>
-                        <td class="p-2 text-right text-green-400 font-bold">${data.total}</td>
-                        <td class="p-2 text-center flex justify-center gap-2">
-                            <button onclick="downloadArsip(${index})" class="text-blue-400 hover:text-blue-300" title="Unduh File">
-                                <i class="fa-solid fa-file-arrow-down"></i>
-                            </button>
-                            <button onclick="hapusArsip(${index})" class="text-red-400 hover:text-red-300" title="Hapus File">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-                        </td>
-                    `;
-                    // Insert at beginning to show newest first? Or append? Usually lists append. 
-                    // Let's prepend to show newest at top like a feed.
-                    tbody.prepend(row);
-                });
-            }
-        }
-
-        // --- Generate Invoice Arsip Server ---
-        function downloadArsip(index) {
-            // Jika index tidak diberikan (misal dipanggil dari tombol lama yang mungkin masih ada di cache), ambil data terakhir
-            const data = (index !== undefined) ? serverArchives[index] : serverArchives[serverArchives.length - 1];
-            
-            if(!data) return;
-
-            const { jsPDF } = window.jspdf;
-            const doc = new jsPDF();
-            
-            // Header Dinas
-            doc.setFont("helvetica", "bold");
-            doc.setFontSize(14);
-            doc.text("PEMERINTAH PROVINSI MALUKU", 105, 20, null, null, "center");
-            doc.setFontSize(16);
-            doc.text("DINAS KELAUTAN DAN PERIKANAN", 105, 28, null, null, "center");
-            doc.setFontSize(10);
-            doc.setFont("helvetica", "normal");
-            doc.text("Jl. Nona Saar Sopacua, Kel. Wainitu, Kec. Nusaniwe, Kota Ambon", 105, 35, null, null, "center");
-            doc.setLineWidth(0.5);
-            doc.line(15, 38, 195, 38);
-
-            // Title
-            doc.setFontSize(14);
-            doc.setFont("helvetica", "bold");
-            doc.text("INVOICE PEMBAYARAN SUKSES", 105, 50, null, null, "center");
-            doc.setFontSize(10);
-            doc.text("(ARSIP SERVER)", 105, 56, null, null, "center");
-
-            // Details
-            let y = 70;
-            doc.setFont("helvetica", "normal");
-            doc.text("ID Transaksi", 20, y); doc.text(`: ${data.id}`, 60, y); y+=8;
-            doc.text("Waktu Transaksi", 20, y); doc.text(`: ${data.waktu}`, 60, y); y+=8;
-            doc.text("Metode Pembayaran", 20, y); doc.text(`: ${data.bank}`, 60, y); y+=15;
-
-            // Sender Info Section
-            doc.setFont("helvetica", "bold");
-            doc.text("DATA PENGIRIM", 20, y); y+=8;
-            doc.setFont("helvetica", "normal");
-            doc.text("Nama Pengirim", 20, y); doc.text(`: ${data.nama}`, 60, y); y+=8;
-            doc.text("Alamat Pengirim", 20, y); doc.text(`: ${data.alamat}`, 60, y); y+=15;
-
-            // Financials
-            doc.setFont("helvetica", "bold");
-            doc.text("TOTAL DIBAYAR", 20, y); 
-            doc.setFontSize(14);
-            doc.text(`: ${data.total}`, 60, y); 
-            y+=8;
-            doc.setFontSize(10);
-            doc.setTextColor(34, 197, 94); // Green
-            doc.text("STATUS: LUNAS / VERIFIED", 60, y);
-            doc.setTextColor(0,0,0);
-
-            // Signature
-            y = 180;
-            const signX = 130;
-            
-            // Extract date part only for signature
-            const datePart = data.waktu.split(',')[0] || data.waktu.split(' ')[0];
-            
-            doc.setFont("helvetica", "normal");
-            doc.text(`Ambon, ${datePart}`, signX, y); y+=6;
-            doc.text("Kepala Dinas Kelautan dan", signX, y); y+=6;
-            doc.text("Perikanan Provinsi Maluku", signX, y); y+=25;
-
-            doc.setFont("helvetica", "bold");
-            doc.text("Dr. Ir. Erawan Asikin, M.Si", signX, y); y+=1;
-            doc.setLineWidth(0.3);
-            doc.line(signX, y, signX+50, y); // Underline
-            y+=6;
-            doc.setFont("helvetica", "italic");
-            doc.setFontSize(8);
-            doc.text("Dokumen ini ditandatangani secara elektronik", signX-10, y);
-
-            doc.save(`Invoice_Arsip_${data.id.split('/').pop()}.pdf`);
-            showToast("Invoice berhasil diunduh.", "success");
-        }
-
-        function hapusArsip(index) {
-            if (index === 'all') {
-                if(confirm("KONFIRMASI RESET TOTAL:\n\nApakah Anda yakin ingin menghapus SEMUA data transaksi dari tampilan server? \n\nDashboard akan di-reset sepenuhnya untuk transaksi baru.")) {
-                    resetSystem();
-                    showToast("Server berhasil dikosongkan.", "success");
-                }
-            } else {
-                if(confirm("Hapus file arsip ini?")) {
-                    // Remove item from array
-                    serverArchives.splice(index, 1);
-                    // Re-render table
-                    renderArchiveTable();
-                    showToast("File arsip dihapus.", "success");
-                }
-            }
-        }
-
-        // Fungsi Reset Sistem Lengkap
-        function resetSystem() {
-            // ... (Bagian reset variabel sama seperti sebelumnya) ...
-            keranjang = [];
-            currentGrandTotal = 0;
-            selectedPaymentMethod = '';
-            
-            // Clear Archives Array if full reset
-            serverArchives = [];
-            renderArchiveTable();
-
-            document.getElementById('namaPembayar').value = '';
-            document.getElementById('idPembayar').value = '';
-            document.getElementById('alamatPembayar').value = '';
-            document.getElementById('jenisLayanan').value = '';
-            document.getElementById('volumeItem').value = '1';
-            document.getElementById('estimasiSubtotal').value = 'Rp 0,00';
-            document.getElementById('kodeTransaksi').value = '';
-            document.getElementById('kodeTransaksi').classList.remove('auto-generated');
-            document.getElementById('tabelKeranjang').innerHTML = `<tr id="emptyRow"><td colspan="3" class="p-6 text-center text-gray-400 italic">Silakan pilih layanan dan klik Tambah.</td></tr>`;
-            document.getElementById('grandTotal').innerText = 'Rp 0,00';
+            // Logika menampilkan struk tetap sama...
             document.getElementById('paymentMethodSection').classList.add('hidden');
-            document.getElementById('detailPembayaran').classList.add('hidden');
-            document.getElementById('hasilPencarian').classList.add('hidden');
-            document.getElementById('analytics-section').classList.add('hidden');
+            document.getElementById('hasilPencarian').classList.remove('hidden');
+            document.getElementById('hasilPencarian').scrollIntoView({behavior: 'smooth'});
             
-            // 5. Reset Server Archive to Initial State
-            document.getElementById('serverArchive').classList.add('hidden');
-            const cloudContainer = document.getElementById('cloudStatusContainer');
-            cloudContainer.classList.remove('hidden');
-            
-            // Reset Progress Bar Visuals
-            const bar = document.getElementById('cloudProgressBar');
-            bar.style.width = '5%';
-            bar.classList.replace('bg-green-500', 'bg-blue-600');
-            document.getElementById('cloudTitle').innerText = 'Sinkronisasi Server';
-            document.getElementById('cloudText').innerText = 'Menghubungkan ke elaporanretribusidaerah@gmail.com...';
-            
-            const icon = document.getElementById('cloudIcon');
-            icon.innerHTML = '<i class="fa-solid fa-cloud-arrow-up text-xl animate-pulse"></i>';
-            icon.classList.remove('bg-green-500');
-            icon.classList.add('bg-white', 'text-blue-600');
+            document.getElementById('receiptName').innerText = payload.nama_pembayar;
+            document.getElementById('receiptTotal').innerText = formatRupiah(payload.total_bayar);
+            document.getElementById('receiptId').innerText = payload.kode_transaksi;
+            document.getElementById('receiptMethod').innerText = payload.metode_pembayaran;
 
-            // 7. Scroll back to top
-            document.getElementById('jenisLayanan').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast(result.message, "success");
+        } else {
+            showToast(result.message || "Gagal simpan", "error");
+            btn.disabled = false;
+            btn.innerText = "Ya, Bayar";
         }
+    } catch (error) {
+        showToast("Masalah koneksi server", "error");
+        btn.disabled = false;
+    }
+}
 
-        // --- PDF Generation (User Receipt) ---
-        function downloadBukti() {
-            const { jsPDF } = window.jspdf;
-            const doc = new jsPDF();
-            const trxId = document.getElementById('receiptId').innerText;
-            const nama = document.getElementById('receiptName').innerText;
-            const alamat = document.getElementById('alamatPembayar').value || "-";
-            const now = new Date();
-            
-            doc.setFont("helvetica", "bold");
-            doc.setFontSize(14); doc.text("PEMERINTAH PROVINSI MALUKU", 105, 15, null, null, "center");
-            doc.setFontSize(12); doc.text("DINAS KELAUTAN DAN PERIKANAN", 105, 22, null, null, "center");
-            doc.setFont("helvetica", "normal");
-            doc.setFontSize(8); doc.text("Jl. Nona Saar Sopacua, Kel. Wainitu, Kec. Nusaniwe, Kota Ambon", 105, 27, null, null, "center");
-            doc.setLineWidth(0.5); doc.line(15, 30, 195, 30);
+    function downloadBukti() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        doc.text("STRUK RESMI DKP MALUKU", 20, 20);
+        doc.text(`ID: ${document.getElementById('receiptId').innerText}`, 20, 30);
+        doc.text(`Nama: ${document.getElementById('receiptName').innerText}`, 20, 40);
+        doc.text(`Total: ${document.getElementById('receiptTotal').innerText}`, 20, 50);
+        doc.save("Struk_Bayar.pdf");
+    }
 
-            doc.setFontSize(12); doc.setFont("helvetica", "bold"); doc.text("BUKTI PEMBAYARAN RETRIBUSI ELEKTRONIK", 105, 40, null, null, "center");
+    function tutupHasilPencarian() { location.reload(); }
 
-            doc.setFont("helvetica", "normal"); doc.setFontSize(10);
-            let y = 50;
-            doc.text(`No. Transaksi`, 20, y); doc.text(`: ${trxId}`, 60, y); y+=6;
-            doc.text(`Tanggal`, 20, y); doc.text(`: ${now.toLocaleDateString('id-ID')}`, 60, y); y+=6;
-            doc.text(`Wajib Retribusi`, 20, y); doc.text(`: ${nama}`, 60, y); y+=6;
-            doc.text(`Alamat`, 20, y); doc.text(`: ${alamat}`, 60, y); y+=6;
-            doc.text(`Metode Bayar`, 20, y); doc.text(`: ${selectedPaymentMethod}`, 60, y); y+=6;
-            doc.text(`Status Pembayaran`, 20, y); doc.setTextColor(34, 197, 94); doc.setFont("helvetica", "bold"); doc.text(`: LUNAS / TERVERIFIKASI`, 60, y); doc.setTextColor(0, 0, 0); doc.setFont("helvetica", "normal"); y+=10;
-
-            doc.setFillColor(240, 240, 240); doc.rect(15, y, 180, 8, 'F');
-            doc.setFont("helvetica", "bold"); doc.text("Uraian Retribusi", 20, y+5); doc.text("Jumlah", 185, y+5, null, null, "right"); y+=12;
-
-            doc.setFont("helvetica", "normal");
-            keranjang.forEach(item => {
-                doc.text(`${item.nama} (${item.volume}x)`, 20, y); doc.text(formatRupiah(item.total), 185, y, null, null, "right"); y+=6;
-            });
-
-            doc.setLineWidth(0.2); doc.line(15, y, 195, y); y+=8;
-            doc.setFont("helvetica", "bold"); doc.setFontSize(12); doc.text("TOTAL DIBAYAR", 20, y); doc.text(formatRupiah(currentGrandTotal), 185, y, null, null, "right");
-
-            y += 20; let signX = 130;
-            doc.setFontSize(10); doc.setFont("helvetica", "normal");
-            doc.text(`Ambon, ${now.toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'})}`, signX, y); y += 5;
-            doc.text("Kepala Dinas Kelautan dan Perikanan", signX, y); y += 5; doc.text("Provinsi Maluku", signX, y);
-            y += 20;
-            doc.setFont("helvetica", "bolditalic"); doc.setFontSize(8); doc.setTextColor(150, 150, 150); doc.text("[Ditandatangani Secara Elektronik]", signX, y); doc.setTextColor(0, 0, 0);
-            y += 5; doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.text("Dr. Ir. Erawan Asikin, M.Si", signX, y);
-            doc.setLineWidth(0.3); doc.line(signX, y + 1, signX + 40, y + 1);
-
-            y += 20; doc.setFontSize(9); doc.setFont("helvetica", "italic"); doc.setTextColor(80, 80, 80);
-            doc.text("Dokumen ini sah dan diterbitkan secara elektronik oleh DKP Maluku.", 105, y, null, null, "center");
-            y+=5; doc.text("Terima kasih atas kontribusi Anda dalam pembangunan daerah.", 105, y, null, null, "center");
-
-            doc.save(`Bukti_Retribusi_${trxId}.pdf`);
+    function initCharts() {
+        const ctx1 = document.getElementById('lineChart');
+        if(!myLineChart && ctx1) {
+            myLineChart = new Chart(ctx1, { type: 'line', data: { labels: ['Jan','Feb','Mar','Apr'], datasets: [{label: 'Trend', data: [10, 25, 45, 60], borderColor: '#004c75'}] } });
         }
-
-        function initCharts() {
-            Chart.defaults.font.family = "'Inter', sans-serif";
-            const ctxLine = document.getElementById('lineChart');
-            if (myLineChart) { myLineChart.destroy(); }
-            myLineChart = new Chart(ctxLine, {
-                type: 'line',
-                data: { labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun'], datasets: [{ label: 'Pendapatan (Juta Rp)', data: [12, 19, 15, 25, 22, 30], borderColor: '#004c75', backgroundColor: 'rgba(0, 76, 117, 0.1)', fill: true, tension: 0.4 }] },
-                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
-            });
-            const ctxDoughnut = document.getElementById('doughnutChart');
-            if (myDoughnutChart) { myDoughnutChart.destroy(); }
-            myDoughnutChart = new Chart(ctxDoughnut, {
-                type: 'doughnut',
-                data: { labels: ['Pelabuhan', 'Parkir', 'Lainnya'], datasets: [{ data: [65, 25, 10], backgroundColor: ['#004c75', '#0ea5e9', '#cbd5e1'] }] },
-                options: { responsive: true, maintainAspectRatio: false }
-            });
-        }
-    </script>
+    }
+</script>
 </body>
 </html>

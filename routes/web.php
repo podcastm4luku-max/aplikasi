@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\RetribusiController;
+
 use App\Http\Controllers\PenjualanController;
 use App\Http\Controllers\PemanfaatanController;
 use Illuminate\Support\Facades\Route;
@@ -13,21 +13,13 @@ Route::get('/', function () {
 });
 
 
-
-
-Route::get('/retribusi', [RetribusiController::class, 'index'])->name('index');
-Route::post('/simpan-transaksi', [RetribusiController::class, 'store'])->name('transaksi.store');
-
-
-
-
 Route::get('/transaksi', [TransactionController::class, 'index'])->name('data');
 Route::post('/bayar', [TransactionController::class, 'store'])->name('bayar.store');
 
 
 
 Route::get('/tarif', [DkpController::class, 'index'])->name('lia');
-
+Route::post('/retribusi/store', [DkpController::class, 'store']);
 
 
 // Route Halaman Utama
@@ -35,6 +27,7 @@ Route::get('/penjualan', [PenjualanController::class, 'index'])->name('show');
 Route::post('/penjualan', [PenjualanController::class, 'store'])->name('penjualan.store');
 
 Route::get('/pemanfaatan', [PemanfaatanController::class, 'index'])->name('lihat');
+Route::post('/tambah/store', [PemanfaatanController::class, 'store']);
 
 
 
