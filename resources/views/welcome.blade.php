@@ -103,46 +103,56 @@
 </head>
 <body class="text-slate-900 overflow-x-hidden">
 
-    <nav class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-[100] transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-20">
-                <div class="flex items-center cursor-pointer group" onclick="switchPage('landing')">
-                    <div>
-                        <h1 class="text-lg md:text-xl font-extrabold text-[#0f172a] leading-none tracking-tight uppercase group-hover:text-blue-900 transition-colors">e-Retribusi Daerah</h1>
-                        <p class="text-[9px] text-blue-600 font-bold tracking-[0.2em] uppercase mt-1">DKP maluku Portal digital</p>
-                    </div>
-                </div>
-                
-                <div class="hidden md:flex items-center space-x-6 lg:space-x-10">
-                    <button onclick="switchPage('landing')" class="text-xs font-bold text-slate-500 hover:text-[#0f172a] transition uppercase tracking-widest">Beranda</button>
-                    <button onclick="scrollToSection('statistik')" class="text-xs font-bold text-slate-500 hover:text-[#0f172a] transition uppercase tracking-widest">Tentang Sistem</button>
-                    <button onclick="scrollToSection('potensi')" class="text-xs font-bold text-slate-500 hover:text-[#0f172a] transition uppercase tracking-widest">Data & Potensi</button>
-                    <button onclick="scrollToSection('layanan')" class="text-xs font-bold text-slate-500 hover:text-[#0f172a] transition uppercase tracking-widest">Layanan</button>
-                    <a href="/transaksi" class="text-xs font-bold text-slate-500 hover:text-[#0f172a] transition uppercase tracking-widest">Pembayaran</a>
-                    <button onclick="switchPage('dashboard')" class="bg-[#0f172a] hover:bg-blue-900 text-white px-6 py-2.5 rounded-xl font-bold shadow-lg transition-all transform hover:-translate-y-0.5 active:scale-95 text-xs flex items-center gap-2 uppercase tracking-widest">
-                        Portal Digital
-                    </button>
-                </div>
-                
-                <div class="flex items-center md:hidden">
-                    <button onclick="toggleMobileMenu()" class="text-slate-600 text-2xl p-2 focus:outline-none"><i class="fa-solid fa-bars-staggered"></i></button>
+   <nav class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-[100] transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-20">
+            <div class="flex items-center cursor-pointer group" onclick="switchPage('landing')">
+                <div>
+                    <h1 class="text-lg md:text-xl font-extrabold text-[#0f172a] leading-none tracking-tight uppercase group-hover:text-blue-900 transition-colors">e-Retribusi Daerah</h1>
+                    <p class="text-[9px] text-blue-600 font-bold tracking-[0.2em] uppercase mt-1">DKP maluku Portal digital</p>
                 </div>
             </div>
-        </div>
+            
+            <div class="hidden md:flex items-center space-x-6 lg:space-x-8">
+                <button onclick="switchPage('landing')" class="text-xs font-bold text-slate-500 hover:text-[#0f172a] transition uppercase tracking-widest">Beranda</button>
+                <button onclick="scrollToSection('statistik')" class="text-xs font-bold text-slate-500 hover:text-[#0f172a] transition uppercase tracking-widest">Tentang Sistem</button>
+                <button onclick="scrollToSection('potensi')" class="text-xs font-bold text-slate-500 hover:text-[#0f172a] transition uppercase tracking-widest">Data & Potensi</button>
+                <a href="{{ url('/transaksi') }}" class="text-xs font-bold text-slate-500 hover:text-[#0f172a] transition uppercase tracking-widest">
+    Layanan
+</a>
+                
+                <a href="{{ route('login') }}" class="text-xs font-bold text-blue-600 hover:text-blue-800 transition uppercase tracking-widest flex items-center gap-2">
+                    <i class="fa-solid fa-user-lock"></i> Login
+                </a>
 
-        <div id="mobile-menu" class="md:hidden bg-white border-t border-slate-100 shadow-xl">
-            <div class="px-4 pt-4 pb-6 space-y-2 flex flex-col">
-                <button onclick="switchPage('landing'); toggleMobileMenu()" class="block w-full text-left px-3 py-3 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-50 hover:text-blue-600 uppercase tracking-widest">Beranda</button>
-                <button onclick="scrollToSection('statistik'); toggleMobileMenu()" class="block w-full text-left px-3 py-3 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-50 hover:text-blue-600 uppercase tracking-widest">Tentang Sistem</button>
-                <button onclick="scrollToSection('potensi'); toggleMobileMenu()" class="block w-full text-left px-3 py-3 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-50 hover:text-blue-600 uppercase tracking-widest">Data & Potensi</button>
-                <button onclick="scrollToSection('layanan'); toggleMobileMenu()" class="block w-full text-left px-3 py-3 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-50 hover:text-blue-600 uppercase tracking-widest">Layanan</button>
-                <a href="/retribusi" class="block w-full text-left px-3 py-3 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-50 hover:text-blue-600 uppercase tracking-widest">Pembayaran Retribusi</a>
-                <button onclick="switchPage('dashboard'); toggleMobileMenu()" class="mt-4 w-full bg-blue-600 text-white px-3 py-3 rounded-xl font-bold text-xs uppercase tracking-widest shadow-md">
-                    Akses Portal Digital
+                <button onclick="switchPage('dashboard')" class="bg-[#0f172a] hover:bg-blue-900 text-white px-6 py-2.5 rounded-xl font-bold shadow-lg transition-all transform hover:-translate-y-0.5 active:scale-95 text-xs flex items-center gap-2 uppercase tracking-widest">
+                    Portal Digital
                 </button>
             </div>
+            
+            <div class="flex items-center md:hidden">
+                <button onclick="toggleMobileMenu()" class="text-slate-600 text-2xl p-2 focus:outline-none"><i class="fa-solid fa-bars-staggered"></i></button>
+            </div>
         </div>
-    </nav>
+    </div>
+
+    <div id="mobile-menu" class="md:hidden bg-white border-t border-slate-100 shadow-xl">
+        <div class="px-4 pt-4 pb-6 space-y-2 flex flex-col">
+            <button onclick="switchPage('landing'); toggleMobileMenu()" class="block w-full text-left px-3 py-3 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-50 hover:text-blue-600 uppercase tracking-widest">Beranda</button>
+            <button onclick="scrollToSection('statistik'); toggleMobileMenu()" class="block w-full text-left px-3 py-3 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-50 hover:text-blue-600 uppercase tracking-widest">Tentang Sistem</button>
+            <button onclick="scrollToSection('potensi'); toggleMobileMenu()" class="block w-full text-left px-3 py-3 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-50 hover:text-blue-600 uppercase tracking-widest">Data & Potensi</button>
+            <button onclick="scrollToSection('layanan'); toggleMobileMenu()" class="block w-full text-left px-3 py-3 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-50 hover:text-blue-600 uppercase tracking-widest">Layanan</button>
+            
+            <a href="{{ route('login') }}" class="block w-full text-left px-3 py-3 rounded-lg text-xs font-bold text-blue-600 hover:bg-blue-50 uppercase tracking-widest">
+                <i class="fa-solid fa-user-lock mr-2"></i> Login Petugas
+            </a>
+
+            <button onclick="switchPage('dashboard'); toggleMobileMenu()" class="mt-4 w-full bg-blue-600 text-white px-3 py-3 rounded-xl font-bold text-xs uppercase tracking-widest shadow-md">
+                Akses Portal Digital
+            </button>
+        </div>
+    </div>
+</nav>
 
     <div class="marquee-wrapper relative h-12 w-full overflow-hidden bg-slate-800 border-b border-slate-700 z-50">
         <div class="relative z-20 flex h-full items-center">

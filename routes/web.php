@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\DkpController;
 use App\Http\Controllers\MasterDataController;
-
+use App\Http\Controllers\LoginController;
 Route::get('/', function () {
     return view('welcome');
 });
@@ -32,8 +32,16 @@ Route::post('/tambah/store', [PemanfaatanController::class, 'store']);
 
 
 // 1. Halaman Tampilan (HTML)
-Route::get('/portal', [MasterDataController::class, 'index'])->name('database');
+Route::get('/portal', [MasterDataController::class, 'index'])->name('database')->middleware('auth');
 
 // 2. API Data Lengkap (JSON)
 // Satu link ini akan memberikan data transaksi DAN penjualan sekaligus
 Route::get('/api/public/all-data', [MasterDataController::class, 'getAllData']);
+
+
+Route::get('/login', function () {
+    return view('auth.login');
+})->name('login');
+
+Route::post('/login', [LoginController::class, 'authenticate'])->name('login.auth');
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout');

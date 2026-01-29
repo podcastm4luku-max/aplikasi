@@ -24,253 +24,248 @@
 </head>
 <body class="bg-gray-50 text-slate-800 font-sans">
 
-    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
-        <div class="container mx-auto px-4 md:px-6 py-3 flex justify-between items-center">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 bg-maluku-deep rounded-lg flex items-center justify-center text-white shadow-lg">
-                    <i class="fa-solid fa-server"></i>
-                </div>
-                <div>
-                    <h1 class="font-bold text-lg leading-none text-gray-800">PORTAL DATA TERBUKA</h1>
-                    <p class="text-[10px] uppercase tracking-wider text-gray-500 font-semibold mt-1">Dinas Kelautan & Perikanan Maluku</p>
-                </div>
+<nav class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+    <div class="container mx-auto px-4 md:px-6 py-3 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-maluku-deep rounded-lg flex items-center justify-center text-white">
+                <i class="fa-solid fa-server"></i>
             </div>
             <div>
-                <a href="{{ url('/') }}" class="text-sm font-medium text-gray-500 hover:text-maluku-primary transition flex items-center gap-2">
-                    <i class="fa-solid fa-house"></i> <span class="hidden md:inline">Beranda</span>
-                </a>
-            </div>
-        </div>
-    </nav>
-
-    <main class="container mx-auto px-4 md:px-6 py-8 pb-20">
-
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-            <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden group">
-                <div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition transform group-hover:scale-110">
-                    <i class="fa-solid fa-money-bill-wave text-5xl text-green-600"></i>
-                </div>
-                <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Total Pendapatan (PAD)</p>
-                <h3 class="text-2xl font-bold text-gray-800 mt-1">
-                    Rp {{ number_format($stats['total_income'], 0, ',', '.') }}
-                </h3>
-                <div class="mt-2 flex items-center gap-1 text-[10px] text-green-600 font-bold bg-green-50 w-fit px-2 py-1 rounded">
-                    <i class="fa-solid fa-arrow-up"></i> Realtime
-                </div>
-            </div>
-
-            <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-                <div class="absolute right-0 top-0 p-4 opacity-10">
-                    <i class="fa-solid fa-receipt text-5xl text-blue-600"></i>
-                </div>
-                <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Total Transaksi</p>
-                <h3 class="text-2xl font-bold text-gray-800 mt-1">{{ $stats['total_trx'] }}</h3>
-                <p class="text-xs text-gray-400 mt-1">Gabungan Retribusi & Penjualan</p>
-            </div>
-
-            <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-                <div class="absolute right-0 top-0 p-4 opacity-10">
-                    <i class="fa-solid fa-boxes-stacked text-5xl text-orange-600"></i>
-                </div>
-                <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Volume Produk Terjual</p>
-                <h3 class="text-2xl font-bold text-gray-800 mt-1">{{ number_format($stats['total_items']) }}</h3>
-                <p class="text-xs text-gray-400 mt-1">Unit (Benih/Es/Sewa)</p>
-            </div>
-
-            <div class="bg-gradient-to-br from-maluku-deep to-slate-800 p-5 rounded-xl text-white shadow-lg flex flex-col justify-between">
-                <div>
-                    <p class="text-xs font-bold text-white/50 uppercase tracking-wider">Status Server</p>
-                    <div class="flex items-center gap-2 mt-1">
-                        <span class="relative flex h-3 w-3">
-                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                          <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
-                        </span>
-                        <span class="font-bold tracking-wide">{{ $stats['status'] }}</span>
-                    </div>
-                </div>
-                <p class="text-[10px] text-white/40 mt-2 font-mono">Last Sync: {{ $stats['last_update'] }}</p>
+                <h1 class="font-bold text-lg leading-none text-gray-800 uppercase">Administrator Portal</h1>
+                <p class="text-[10px] text-gray-500 font-semibold mt-1">Dinas Kelautan & Perikanan Maluku</p>
             </div>
         </div>
 
-        <div class="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden min-h-[600px]">
-            
-            <div class="px-6 py-4 border-b border-gray-200 bg-gray-50 flex flex-col md:flex-row justify-between items-center gap-4">
-                <div class="flex bg-gray-200 p-1 rounded-lg">
-                    <button onclick="switchTab('transactions')" id="btn-trx" class="px-6 py-2 rounded-md text-sm font-bold shadow-sm transition-all bg-white text-maluku-deep">
-                        <i class="fa-solid fa-file-invoice mr-2"></i>Data Retribusi
-                    </button>
-                    <button onclick="switchTab('sales')" id="btn-sales" class="px-6 py-2 rounded-md text-sm font-bold text-gray-500 hover:text-gray-700 transition-all">
-                        <i class="fa-solid fa-basket-shopping mr-2"></i>Data Penjualan
-                    </button>
-                </div>
+        <div class="flex items-center gap-4">
+            <span class="text-xs font-bold text-gray-400 hidden md:inline border-r pr-4 uppercase tracking-widest">Secure Access Only</span>
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded-lg text-xs font-bold hover:bg-red-700 transition flex items-center gap-2">
+                    <i class="fa-solid fa-power-off"></i> KELUAR SISTEM
+                </button>
+            </form>
+        </div>
+    </div>
+</nav>
 
-                <div class="flex gap-2 w-full md:w-auto">
-                    <div class="relative w-full md:w-64">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-xs"></i>
-                        <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="Cari data..." class="w-full pl-9 pr-4 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 outline-none">
-                    </div>
-                    <button onclick="window.location.reload()" class="bg-white border border-gray-300 text-gray-600 px-3 py-2 rounded-lg hover:bg-gray-100 transition" title="Refresh Data">
-                        <i class="fa-solid fa-rotate-right"></i>
-                    </button>
+<main class="container mx-auto px-4 md:px-6 py-8 pb-20">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden group">
+            <div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition transform group-hover:scale-110">
+                <i class="fa-solid fa-money-bill-wave text-5xl text-green-600"></i>
+            </div>
+            <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Total Pendapatan (PAD)</p>
+            <h3 class="text-2xl font-bold text-gray-800 mt-1">Rp {{ number_format($stats['total_income'], 0, ',', '.') }}</h3>
+            <div class="mt-2 flex items-center gap-1 text-[10px] text-green-600 font-bold bg-green-50 w-fit px-2 py-1 rounded">
+                <i class="fa-solid fa-arrow-up"></i> Realtime
+            </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div class="absolute right-0 top-0 p-4 opacity-10">
+                <i class="fa-solid fa-receipt text-5xl text-blue-600"></i>
+            </div>
+            <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Total Transaksi</p>
+            <h3 class="text-2xl font-bold text-gray-800 mt-1">{{ $stats['total_trx'] }}</h3>
+            <p class="text-xs text-gray-400 mt-1">Gabungan Seluruh Layanan</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div class="absolute right-0 top-0 p-4 opacity-10">
+                <i class="fa-solid fa-boxes-stacked text-5xl text-orange-600"></i>
+            </div>
+            <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Volume Produk Terjual</p>
+            <h3 class="text-2xl font-bold text-gray-800 mt-1">{{ number_format($stats['total_items']) }}</h3>
+            <p class="text-xs text-gray-400 mt-1">Unit (Benih/Es/Sewa)</p>
+        </div>
+
+        <div class="bg-gradient-to-br from-maluku-deep to-slate-800 p-5 rounded-xl text-white shadow-lg flex flex-col justify-between">
+            <div>
+                <p class="text-xs font-bold text-white/50 uppercase tracking-wider">Status Server</p>
+                <div class="flex items-center gap-2 mt-1">
+                    <span class="relative flex h-3 w-3">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                    </span>
+                    <span class="font-bold tracking-wide">{{ $stats['status'] }}</span>
                 </div>
             </div>
+            <p class="text-[10px] text-white/40 mt-2 font-mono">Last Sync: {{ $stats['last_update'] }}</p>
+        </div>
+    </div>
 
-        <div id="view-transactions" class="w-full overflow-x-auto">
-    <table class="w-full text-left border-collapse">
-        <thead class="bg-slate-100 text-slate-600 uppercase text-[11px] tracking-wider font-bold">
-            <tr>
-                <th class="p-4 border-b">Invoice Code</th>
-                <th class="p-4 border-b">Date</th>
-                <th class="p-4 border-b">Customer Name</th>
-                <th class="p-4 border-b">Phone</th>
-                <th class="p-4 border-b">Address</th>
-                <th class="p-4 border-b text-right">Total Amount</th>
-                <th class="p-4 border-b text-center">Payment Method</th>
-                <th class="p-4 border-b text-center">Status</th>
-            </tr>
-        </thead>
-        <tbody id="tbody-trx" class="text-sm text-gray-700 divide-y divide-gray-100">
-        </tbody>
-    </table>
-</div>
+    <div class="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden min-h-[600px]">
+        <div class="px-6 py-4 border-b border-gray-200 bg-gray-50 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex bg-gray-200 p-1 rounded-lg overflow-x-auto gap-1">
+                <button onclick="switchTab('retributions')" id="btn-retributions" class="px-4 py-2 rounded-md text-xs font-bold shadow-sm transition-all bg-white text-maluku-deep whitespace-nowrap">
+                    <i class="fa-solid fa-file-invoice mr-2"></i>Data Retribusi
+                </button>
+                <button onclick="switchTab('transactions')" id="btn-transactions" class="px-4 py-2 rounded-md text-xs font-bold text-gray-500 hover:text-gray-700 transition-all whitespace-nowrap">
+                    <i class="fa-solid fa-receipt mr-2"></i>Transaksi Umum
+                </button>
+                <button onclick="switchTab('sales')" id="btn-sales" class="px-4 py-2 rounded-md text-xs font-bold text-gray-500 hover:text-gray-700 transition-all whitespace-nowrap">
+                    <i class="fa-solid fa-basket-shopping mr-2"></i>Data Penjualan
+                </button>
+                <button onclick="switchTab('pemanfaatan')" id="btn-pemanfaatan" class="px-4 py-2 rounded-md text-xs font-bold text-gray-500 hover:text-gray-700 transition-all whitespace-nowrap">
+                    <i class="fa-solid fa-hand-holding-dollar mr-2"></i>Tarif Pemanfaatan
+                </button>
+            </div>
 
-<div id="view-sales" class="w-full overflow-x-auto hidden">
-    <table class="w-full text-left border-collapse">
-        <thead class="bg-orange-50 text-orange-800 uppercase text-[11px] tracking-wider font-bold">
-            <tr>
-                <th class="p-4 border-b border-orange-200">Kode Invoice</th>
-                <th class="p-4 border-b border-orange-200">Tanggal</th>
-                <th class="p-4 border-b border-orange-200">Nama Pembayar</th>
-                <th class="p-4 border-b border-orange-200">No HP / Kontak</th>
-                <th class="p-4 border-b border-orange-200">Alamat</th>
-                <th class="p-4 border-b border-orange-200 text-right">Total Bayar</th>
-                <th class="p-4 border-b border-orange-200 text-center">Status</th>
-            </tr>
-        </thead>
-        <tbody id="tbody-sales" class="text-sm text-gray-700 divide-y divide-gray-100">
-        </tbody>
-    </table>
-</div>
+            <div class="flex gap-2 w-full md:w-auto">
+                <div class="relative w-full md:w-64">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-xs"></i>
+                    <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="Cari data..." class="w-full pl-9 pr-4 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 outline-none">
+                </div>
+                <button onclick="window.location.reload()" class="bg-white border border-gray-300 text-gray-600 px-3 py-2 rounded-lg hover:bg-gray-100 transition" title="Refresh Data">
+                    <i class="fa-solid fa-rotate-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="view-retributions" class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-slate-100 text-slate-600 uppercase text-[11px] font-bold">
+                    <tr>
+                        <th class="p-4 border-b">Invoice Code</th>
+                        <th class="p-4 border-b">Tanggal</th>
+                        <th class="p-4 border-b">Pembayar</th>
+                        <th class="p-4 border-b text-right">Total</th>
+                        <th class="p-4 border-b text-center">Status</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-retributions" class="text-sm text-gray-700 divide-y divide-gray-100"></tbody>
+            </table>
+        </div>
+
+        <div id="view-transactions" class="w-full overflow-x-auto hidden">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-blue-50 text-blue-800 uppercase text-[11px] font-bold">
+                    <tr>
+                        <th class="p-4 border-b">Invoice Code</th>
+                        <th class="p-4 border-b">Tanggal</th>
+                        <th class="p-4 border-b">Customer</th>
+                        <th class="p-4 border-b text-right">Total</th>
+                        <th class="p-4 border-b text-center">Status</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-transactions" class="text-sm text-gray-700 divide-y divide-gray-100"></tbody>
+            </table>
+        </div>
+
+        <div id="view-sales" class="w-full overflow-x-auto hidden">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-orange-50 text-orange-800 uppercase text-[11px] font-bold">
+                    <tr>
+                        <th class="p-4 border-b">Kode Invoice</th>
+                        <th class="p-4 border-b">Tanggal</th>
+                        <th class="p-4 border-b">Pembayar</th>
+                        <th class="p-4 border-b text-right">Total</th>
+                        <th class="p-4 border-b text-center">Status</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-sales" class="text-sm text-gray-700 divide-y divide-gray-100"></tbody>
+            </table>
+        </div>
+
+        <div id="view-pemanfaatan" class="w-full overflow-x-auto hidden">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-emerald-50 text-emerald-800 uppercase text-[11px] font-bold">
+                    <tr>
+                        <th class="p-4 border-b">Kode Trx</th>
+                        <th class="p-4 border-b">Tanggal</th>
+                        <th class="p-4 border-b">Nama</th>
+                        <th class="p-4 border-b text-right">Total</th>
+                        <th class="p-4 border-b text-center">Status</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-pemanfaatan" class="text-sm text-gray-700 divide-y divide-gray-100"></tbody>
+            </table>
+        </div>
+    </div>
+</main>
 
 <script>
     const formatRupiah = (num) => new Intl.NumberFormat('id-ID', {style:'currency', currency:'IDR', minimumFractionDigits:0}).format(num);
 
-    // 1. FUNGSI LOAD DATA
     async function loadMasterData() {
-        const tbodySales = document.getElementById('tbody-sales');
-        const tbodyTrx = document.getElementById('tbody-trx');
-        
-        tbodySales.innerHTML = '<tr><td colspan="7" class="p-4 text-center"><i class="fa-solid fa-spinner fa-spin"></i> Memuat data Penjualan...</td></tr>';
-        tbodyTrx.innerHTML = '<tr><td colspan="8" class="p-4 text-center"><i class="fa-solid fa-spinner fa-spin"></i> Memuat data Transaksi...</td></tr>';
+        const sections = ['retributions', 'transactions', 'sales', 'pemanfaatan'];
+        sections.forEach(s => document.getElementById(`tbody-${s}`).innerHTML = '<tr><td colspan="5" class="p-4 text-center">Memuat data...</td></tr>');
 
         try {
             const response = await fetch('/api/public/all-data');
             const result = await response.json();
-            
-            const salesData = result.data.penjualan; 
-            const trxData = result.data.transaksi;   
+            const d = result.data;
 
-            // RENDER TABEL PENJUALAN
-            tbodySales.innerHTML = '';
-            if(salesData.length === 0) tbodySales.innerHTML = '<tr><td colspan="7" class="p-4 text-center text-gray-400">Data Kosong</td></tr>';
-            
-            salesData.forEach(item => {
-                let badgeClass = item.status === 'paid' ? 'bg-green-100 text-green-700 border-green-200' : 'bg-red-100 text-red-700 border-red-200';
-                tbodySales.innerHTML += `
-                    <tr class="hover:bg-orange-50/30 transition even:bg-gray-50">
-                        <td class="p-4 font-mono text-xs font-bold text-orange-600">${item.id}</td>
-                        <td class="p-4 text-gray-500 text-xs">${item.date}</td>
-                        <td class="p-4 font-bold text-gray-800">${item.name}</td>
-                        <td class="p-4 text-xs font-mono text-gray-600"><i class="fa-solid fa-phone mr-1 text-gray-400"></i> ${item.phone}</td>
-                        <td class="p-4 text-xs text-gray-500 truncate max-w-[150px]" title="${item.address}">${item.address}</td>
-                        <td class="p-4 text-right font-bold text-gray-800">${formatRupiah(item.total)}</td>
-                        <td class="p-4 text-center"><span class="px-2 py-1 rounded text-[10px] font-bold uppercase border ${badgeClass}">${item.status}</span></td>
-                    </tr>`;
-            });
+            const render = (id, data, template) => {
+                const el = document.getElementById(id);
+                el.innerHTML = data && data.length ? data.map(template).join('') : '<tr><td colspan="5" class="p-4 text-center text-gray-400">Data Kosong</td></tr>';
+            };
 
-            // RENDER TABEL TRANSAKSI
-            tbodyTrx.innerHTML = '';
-            if(trxData.length === 0) tbodyTrx.innerHTML = '<tr><td colspan="8" class="p-4 text-center text-gray-400">Data Kosong</td></tr>';
+            // Render 1: Retribusi
+            render('tbody-retributions', d.retributions, i => `
+                <tr class="hover:bg-slate-50">
+                    <td class="p-4 font-mono text-xs font-bold text-maluku-deep">${i.id}</td>
+                    <td class="p-4 text-xs">${i.date}</td>
+                    <td class="p-4 font-bold">${i.name}</td>
+                    <td class="p-4 text-right font-bold">${formatRupiah(i.total)}</td>
+                    <td class="p-4 text-center"><span class="px-2 py-1 rounded text-[10px] border font-bold uppercase ${i.status === 'paid' ? 'bg-green-100 text-green-700 border-green-200' : 'bg-red-100 text-red-700 border-red-200'}">${i.status}</span></td>
+                </tr>`);
 
-            trxData.forEach(item => {
-                let badgeClass = item.status === 'paid' ? 'bg-green-100 text-green-700 border-green-200' : 
-                                (item.status === 'pending' ? 'bg-yellow-100 text-yellow-700 border-yellow-200' : 'bg-red-100 text-red-700 border-red-200');
-                
-                tbodyTrx.innerHTML += `
-                    <tr class="hover:bg-slate-50 transition even:bg-gray-50">
-                        <td class="p-4 font-mono text-xs font-bold text-maluku-deep">${item.id}</td>
-                        <td class="p-4 text-gray-500 text-xs">${item.date}</td>
-                        <td class="p-4 font-bold text-gray-700">${item.name}</td>
-                        <td class="p-4 text-xs font-mono text-gray-600">${item.phone}</td>
-                        <td class="p-4 text-xs text-gray-500 truncate max-w-[150px]" title="${item.address}">${item.address}</td>
-                        <td class="p-4 text-right font-bold text-gray-800">${formatRupiah(item.total)}</td>
-                        <td class="p-4 text-center text-xs">${item.method}</td>
-                        <td class="p-4 text-center"><span class="px-2 py-1 rounded text-[10px] font-bold uppercase border ${badgeClass}">${item.status}</span></td>
-                    </tr>`;
-            });
+            // Render 2: Transactions
+            render('tbody-transactions', d.transactions, i => `
+                <tr class="hover:bg-blue-50/30">
+                    <td class="p-4 font-mono text-xs font-bold text-blue-600">${i.id}</td>
+                    <td class="p-4 text-xs">${i.date}</td>
+                    <td class="p-4 font-bold">${i.name}</td>
+                    <td class="p-4 text-right font-bold">${formatRupiah(i.total)}</td>
+                    <td class="p-4 text-center"><span class="px-2 py-1 rounded text-[10px] border font-bold uppercase ${i.status === 'paid' ? 'bg-green-100 text-green-700 border-green-200' : 'bg-red-100 text-red-700 border-red-200'}">${i.status}</span></td>
+                </tr>`);
+
+            // Render 3: Penjualan
+            render('tbody-sales', d.penjualan, i => `
+                <tr class="hover:bg-orange-50/30">
+                    <td class="p-4 font-mono text-xs font-bold text-orange-600">${i.id}</td>
+                    <td class="p-4 text-xs">${i.date}</td>
+                    <td class="p-4 font-bold">${i.name}</td>
+                    <td class="p-4 text-right font-bold">${formatRupiah(i.total)}</td>
+                    <td class="p-4 text-center"><span class="px-2 py-1 rounded text-[10px] border font-bold uppercase ${i.status === 'paid' ? 'bg-green-100 text-green-700 border-green-200' : 'bg-red-100 text-red-700 border-red-200'}">${i.status}</span></td>
+                </tr>`);
+
+            // Render 4: Tarif Pemanfaatan
+            render('tbody-pemanfaatan', d.pemanfaatan, i => `
+                <tr class="hover:bg-emerald-50/30">
+                    <td class="p-4 font-mono text-xs font-bold text-emerald-600">${i.id}</td>
+                    <td class="p-4 text-xs">${i.date}</td>
+                    <td class="p-4 font-bold">${i.name}</td>
+                    <td class="p-4 text-right font-bold">${formatRupiah(i.total)}</td>
+                    <td class="p-4 text-center"><span class="px-2 py-1 rounded text-[10px] border font-bold uppercase ${i.status === 'paid' ? 'bg-green-100 text-green-700 border-green-200' : 'bg-red-100 text-red-700 border-red-200'}">${i.status}</span></td>
+                </tr>`);
 
         } catch (error) {
             console.error(error);
-            tbodyTrx.innerHTML = '<tr><td colspan="8" class="p-4 text-center text-red-500">Gagal mengambil data.</td></tr>';
         }
     }
 
-    // 2. FUNGSI PINDAH TAB (INI YANG HILANG SEBELUMNYA)
-    function switchTab(tabName) {
-        const viewTrx = document.getElementById('view-transactions');
-        const viewSales = document.getElementById('view-sales');
-        const btnTrx = document.getElementById('btn-trx');
-        const btnSales = document.getElementById('btn-sales');
-
-        // Style Classes
-        const activeStyle = "bg-white text-maluku-deep shadow-sm";
-        const inactiveStyle = "text-gray-500 hover:text-gray-700 hover:bg-gray-200/50";
-
-        if (tabName === 'transactions') {
-            // Tampilkan Transaksi
-            viewTrx.classList.remove('hidden');
-            viewSales.classList.add('hidden');
-            
-            // Ubah Warna Tombol
-            btnTrx.className = `px-6 py-2 rounded-md text-sm font-bold transition-all ${activeStyle}`;
-            btnSales.className = `px-6 py-2 rounded-md text-sm font-bold transition-all ${inactiveStyle}`;
-        } else {
-            // Tampilkan Penjualan
-            viewSales.classList.remove('hidden');
-            viewTrx.classList.add('hidden');
-
-            // Ubah Warna Tombol (Khusus Sales jadi Orange biar beda)
-            btnSales.className = `px-6 py-2 rounded-md text-sm font-bold transition-all bg-white text-orange-600 shadow-sm`;
-            btnTrx.className = `px-6 py-2 rounded-md text-sm font-bold transition-all ${inactiveStyle}`;
-        }
+    function switchTab(target) {
+        const tabs = ['retributions', 'transactions', 'sales', 'pemanfaatan'];
+        tabs.forEach(t => {
+            document.getElementById(`view-${t}`).classList.toggle('hidden', t !== target);
+            const btn = document.getElementById(`btn-${t}`);
+            btn.className = t === target 
+                ? "px-4 py-2 rounded-md text-xs font-bold shadow-sm transition-all bg-white text-maluku-deep" 
+                : "px-4 py-2 rounded-md text-xs font-bold text-gray-500 hover:text-gray-700 transition-all";
+        });
     }
 
-    // 3. FUNGSI PENCARIAN (OPSIONAL)
     function filterTable() {
-        const input = document.getElementById("searchInput");
-        const filter = input.value.toUpperCase();
-        
-        // Cek tabel mana yang aktif (tidak ada class hidden)
-        const activeTableId = document.getElementById('view-transactions').classList.contains('hidden') ? 'tbody-sales' : 'tbody-trx';
-        const table = document.getElementById(activeTableId);
-        const tr = table.getElementsByTagName("tr");
-
-        for (let i = 0; i < tr.length; i++) {
-            const tdArr = tr[i].getElementsByTagName("td");
-            let found = false;
-            for(let j = 0; j < tdArr.length; j++) {
-                if (tdArr[j]) {
-                    const txtValue = tdArr[j].textContent || tdArr[j].innerText;
-                    if (txtValue.toUpperCase().indexOf(filter) > -1) {
-                        found = true; break;
-                    }
-                }
-            }
-            tr[i].style.display = found ? "" : "none";
+        const input = document.getElementById("searchInput").value.toUpperCase();
+        const activeTab = ['retributions', 'transactions', 'sales', 'pemanfaatan'].find(t => !document.getElementById(`view-${t}`).classList.contains('hidden'));
+        const rows = document.getElementById(`tbody-${activeTab}`).getElementsByTagName("tr");
+        for (let row of rows) {
+            row.style.display = row.textContent.toUpperCase().includes(input) ? "" : "none";
         }
     }
 
-    // Load saat halaman siap
     document.addEventListener('DOMContentLoaded', loadMasterData);
 </script>
 </body>
